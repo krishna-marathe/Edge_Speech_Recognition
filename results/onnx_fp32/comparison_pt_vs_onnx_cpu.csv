@@ -1,0 +1,5 @@
+scope,backend,experiment_id,wer_percent,substitutions,deletions,insertions,aggregate_inference_rtf,aggregate_end_to_end_rtf,inference_median_s,end_to_end_median_s,rss_sampled_peak_mb,model_load_time_s,total_artifact_mb,inference_p95_s
+100_sample_accuracy,pytorch_cpu,whisper-tiny-en-fp32-baseline_cpu_20261204T180952Z,6.1682,102,7,23,0.169343,0.173186,1.2035,1.2369,972.079,0.828635,156.5624,
+100_sample_accuracy,onnx_cpu,whisper-tiny-en-onnx-fp32_cpu_20261204T181939Z,6.1682,102,7,23,0.223273,0.227853,1.1503,1.1819,1551.09,1.29543,429.6352,
+5_sample_performance,pytorch_cpu,whisper-tiny-en-fp32-baseline_cpu_20261204T180124Z,,,,,0.162778,0.165139,1.3305,1.3478,969.601,,,2.9099
+5_sample_performance,onnx_cpu,whisper-tiny-en-onnx-fp32_cpu_20261204T181704Z,,,,,0.351472,0.355764,2.9756,3.0266,1549.439,,,5.2947

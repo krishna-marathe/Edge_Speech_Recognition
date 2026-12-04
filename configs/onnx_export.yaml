@@ -1,0 +1,17 @@
+export:
+  source_model_dir: "models/whisper-tiny-en-fp32"
+  output_dir: "models/whisper-tiny-en-onnx-fp32"
+  task: "automatic-speech-recognition-with-past"
+  framework: "pt"
+  device: "cpu"
+  dtype: "fp32"
+  # Leave opset null to use Optimum's validated default opset for Whisper,
+  # or set an integer opset validated for onnxruntime-android.
+  opset: null
+  # Disable post-processing merge so encoder_model.onnx, decoder_model.onnx,
+  # and decoder_with_past_model.onnx remain separately inspectable and quantizable.
+  no_post_process: true
+  monolith: false
+  optimize: null
+  slim: false
+  atol: null

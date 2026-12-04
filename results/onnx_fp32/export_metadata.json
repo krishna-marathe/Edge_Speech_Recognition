@@ -1,0 +1,130 @@
+{
+  "timestamp_utc": "2026-12-04T18:13:42.904468+00:00",
+  "source_model_dir": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-fp32",
+  "output_model_dir": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-onnx-fp32",
+  "export_config": {
+    "model_name_or_path": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-fp32",
+    "output": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-onnx-fp32",
+    "task": "automatic-speech-recognition-with-past",
+    "opset": null,
+    "device": "cpu",
+    "dtype": "fp32",
+    "optimize": null,
+    "monolith": false,
+    "no_post_process": true,
+    "framework": "pt",
+    "atol": null,
+    "local_files_only": true,
+    "do_validation": true,
+    "slim": false
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "optimum": "2.1.0",
+    "optimum-onnx": "0.1.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.2.6"
+  },
+  "source_artifacts": {
+    "added_tokens.json": {
+      "size_bytes": 36213,
+      "sha256": "417dfa8a5cba6f5c9de04fcc1163ff2e1e3177d99e86dcc1ef938006ac809dc2"
+    },
+    "config.json": {
+      "size_bytes": 1328,
+      "sha256": "eea930403482df5f621a556b7e9c2ae0ecb18ff5d2053b32b4388f8d92afb266"
+    },
+    "generation_config.json": {
+      "size_bytes": 1765,
+      "sha256": "fb295f5203084d5db66ecfe41c53c9c69f85fec527840bb7043d67005393486b"
+    },
+    "merges.txt": {
+      "size_bytes": 456318,
+      "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+    },
+    "model.safetensors": {
+      "size_bytes": 151060136,
+      "sha256": "db59695928ded6043adaef491a53ef4e12da9611184d77c53baa691a60b958ad"
+    },
+    "normalizer.json": {
+      "size_bytes": 54408,
+      "sha256": "6c40cc36b4bb9c5aa8be0ff9023ea4e78a3ab718b3490a1d9cd3cb7ec56f130f"
+    },
+    "preprocessor_config.json": {
+      "size_bytes": 371,
+      "sha256": "e4449dfed25a2b4c054b6103753daebad3cfab42c1ac0421b3e5c621a4de22e1"
+    },
+    "special_tokens_map.json": {
+      "size_bytes": 2311,
+      "sha256": "fa3edc8600f1afc856d30133f3fbfacdbb21bbf60d474778a6c56976d8377239"
+    },
+    "tokenizer.json": {
+      "size_bytes": 3855707,
+      "sha256": "287537d5be89a39bd18e7e3875ad9900faa668493fb759392b8f52a492eca5db"
+    },
+    "tokenizer_config.json": {
+      "size_bytes": 295681,
+      "sha256": "67425d1207b17d632b408a3451dac50d24eb719cb0d179cf8b5e6bcf2a71046c"
+    },
+    "vocab.json": {
+      "size_bytes": 798156,
+      "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+    }
+  },
+  "exported_artifacts": {
+    "added_tokens.json": {
+      "size_bytes": 36213,
+      "sha256": "417dfa8a5cba6f5c9de04fcc1163ff2e1e3177d99e86dcc1ef938006ac809dc2"
+    },
+    "config.json": {
+      "size_bytes": 1328,
+      "sha256": "eea930403482df5f621a556b7e9c2ae0ecb18ff5d2053b32b4388f8d92afb266"
+    },
+    "decoder_model.onnx": {
+      "size_bytes": 197995600,
+      "sha256": "93e56174d18d3cc9400c961607c8f12d46e7fee2891f5c356a8824e806cb31ac"
+    },
+    "decoder_with_past_model.onnx": {
+      "size_bytes": 193258995,
+      "sha256": "7a669e6c4adfffde670715eae09eaa606841742605d3d628cdf50eaeb10fa3e1"
+    },
+    "encoder_model.onnx": {
+      "size_bytes": 32878338,
+      "sha256": "8f100528c7955a3f7875fe79bd416e9a23cdf7ce7291b02f06a47a564fc969a0"
+    },
+    "generation_config.json": {
+      "size_bytes": 1765,
+      "sha256": "fb295f5203084d5db66ecfe41c53c9c69f85fec527840bb7043d67005393486b"
+    },
+    "merges.txt": {
+      "size_bytes": 456318,
+      "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+    },
+    "normalizer.json": {
+      "size_bytes": 54408,
+      "sha256": "6c40cc36b4bb9c5aa8be0ff9023ea4e78a3ab718b3490a1d9cd3cb7ec56f130f"
+    },
+    "preprocessor_config.json": {
+      "size_bytes": 371,
+      "sha256": "e4449dfed25a2b4c054b6103753daebad3cfab42c1ac0421b3e5c621a4de22e1"
+    },
+    "special_tokens_map.json": {
+      "size_bytes": 2311,
+      "sha256": "fa3edc8600f1afc856d30133f3fbfacdbb21bbf60d474778a6c56976d8377239"
+    },
+    "tokenizer.json": {
+      "size_bytes": 3855707,
+      "sha256": "287537d5be89a39bd18e7e3875ad9900faa668493fb759392b8f52a492eca5db"
+    },
+    "tokenizer_config.json": {
+      "size_bytes": 295681,
+      "sha256": "67425d1207b17d632b408a3451dac50d24eb719cb0d179cf8b5e6bcf2a71046c"
+    },
+    "vocab.json": {
+      "size_bytes": 798156,
+      "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7"
+    }
+  }
+}

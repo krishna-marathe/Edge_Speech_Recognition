@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-04T18:15:39.201928+00:00",
+  "audio_path": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\data\\sample.wav",
+  "audio_duration_s": 4.872,
+  "encoder_last_hidden_state": {
+    "max_abs_diff": 2.6226043701171875e-05,
+    "mean_abs_diff": 1.293511234493394e-06,
+    "rel_l2_error": 1.5812576927354383e-06
+  },
+  "decoder_initial_logits": {
+    "max_abs_diff": 5.340576171875e-05,
+    "mean_abs_diff": 1.824623944627711e-05,
+    "rel_l2_error": 3.466279302713812e-06
+  },
+  "decoder_cached_step_logits": {
+    "max_abs_diff": 5.340576171875e-05,
+    "mean_abs_diff": 1.8512188570009933e-05,
+    "rel_l2_error": 2.3666085102242076e-06
+  },
+  "transcription": {
+    "pytorch_raw": "Artificial intelligence is transforming the future of mobile computing.",
+    "onnx_raw": "Artificial intelligence is transforming the future of mobile computing.",
+    "pytorch_normalized": "artificial intelligence is transforming the future of mobile computing",
+    "onnx_normalized": "artificial intelligence is transforming the future of mobile computing",
+    "exact_raw_match": true,
+    "exact_normalized_match": true,
+    "pytorch_token_count": 10,
+    "onnx_token_count": 10
+  }
+}

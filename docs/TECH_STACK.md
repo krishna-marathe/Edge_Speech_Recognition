@@ -16,7 +16,7 @@ All primary PC dependencies are locked in `requirements-lock.txt` (Python 3.11.0
 | :--- | :--- | :--- | :--- |
 | **ONNX Export** | `optimum` + `optimum-onnx` | `2.1.0` / `0.1.0` | Official Hugging Face exporter for encoder-decoder transformer architectures, including Whisper KV-cache (`decoder_with_past`) graphs. |
 | **Graph Format** | ONNX | `1.23.2` | Portable, inspectable IR enabling node-level sensitivity analysis (`nodes_to_exclude`) and cross-platform deployment. |
-| **Primary Runtime (PC & Android)** | ONNX Runtime (`onnxruntime` / `onnxruntime-android`) | `1.32.0` (PC) | Mature CPU/NNAPI/XNNPACK execution providers, native Dynamic & Static INT8 quantization APIs (`onnxruntime.quantization`), and first-class Android AAR support. |
+| **Primary Runtime (PC & Android)** | ONNX Runtime (`onnxruntime` / `onnxruntime-android`) | `1.32.0` (PC) | Mature CPU Execution Provider (`CPUExecutionProvider` validated for Whisper IR 8 / Opset 18 in Phase 2), native Dynamic & Static INT8 quantization APIs (`onnxruntime.quantization`), and `com.microsoft.onnxruntime:onnxruntime-android` AAR support. |
 | **Secondary Runtime** | LiteRT / TFLite (fallback: ExecuTorch) | *Not yet installed* | Provides an independent mobile runtime comparison point (FlatBuffer/XNNPACK or ExecuTorch PTE) to test whether runtime choice shifts the latency/memory/WER Pareto frontier. |
 
 > **Compatibility Note**: Installing LiteRT/TFLite (`ai-edge-litert`, `onnx2tf`, `tensorflow`) or `executorch` in `.venv` may conflict with `numpy==2.2.6`, `protobuf==7.36.2`, or `torch==2.11.0+cu128`. Phase 5 conversions should use a separate isolated virtual environment if conflicts arise.

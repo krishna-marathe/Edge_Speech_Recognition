@@ -38,7 +38,8 @@ from eval.metrics import (
     compute_rtf,
     normalize_text,
 )
-from src.asr_engine import PyTorchWhisperEngine
+from src.asr_engine import ASREngine, PyTorchWhisperEngine
+from src.onnx_asr_engine import ONNXWhisperEngine
 
 
 def sha256_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
@@ -84,7 +85,22 @@ def set_reproducibility_seed(seed: int) -> None:
 
 
 def get_environment_metadata(device: str) -> dict[str, Any]:
-    pkgs = ["torch", "torchaudio", "transformers", "datasets", "jiwer", "librosa", "soundfile", "numpy", "pandas", "psutil"]
+    pkgs = [
+        "torch",
+        "torchaudio",
+        "transformers",
+        "optimum",
+        "optimum-onnx",
+        "onnx",
+        "onnxruntime",
+        "datasets",
+        "jiwer",
+        "librosa",
+        "soundfile",
+        "numpy",
+        "pandas",
+        "psutil",
+    ]
     versions: dict[str, str | None] = {}
     for pkg in pkgs:
         try:
@@ -125,7 +141,7 @@ def resolve_audio_path(raw_path: str) -> Path:
 
 
 def run_accuracy_mode(
-    engine: PyTorchWhisperEngine,
+    engine: ASREngine,
     rows: list[dict[str, str]],
     normalizer_path: Path | None,
     predictions_csv_path: Path,
@@ -220,7 +236,7 @@ def run_accuracy_mode(
 
 
 def run_performance_mode(
-    engine: PyTorchWhisperEngine,
+    engine: ASREngine,
     perf_rows: list[dict[str, str]],
     warmup_iterations: int,
     repetitions: int,
@@ -298,6 +314,8 @@ def run_performance_mode(
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Formal FP32 Whisper benchmark runner.")
     parser.add_argument("--config", type=Path, default=REPO_ROOT / "configs/benchmark.yaml")
+    parser.add_argument("--backend", choices=["pytorch", "onnx"], default="pytorch")
+    parser.add_argument("--model-dir", type=Path, default=None)
     parser.add_argument("--device", choices=["cpu", "cuda"], default=None)
     parser.add_argument("--manifest", type=Path, default=None)
     parser.add_argument("--limit", type=int, default=None)
@@ -316,7 +334,10 @@ def main() -> int:
     with args.config.open("r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
-    device = args.device or cfg["runtime"]["default_device"]
+    backend = args.backend
+    device = args.device or ("cpu" if backend == "onnx" else cfg["runtime"]["default_device"])
+    if backend == "onnx" and device != "cpu":
+        raise ValueError("ONNX backend currently supports CPUExecutionProvider only (--device cpu).")
     threads = args.threads if args.threads is not None else int(cfg["runtime"]["cpu_threads"])
     warmup = args.warmup if args.warmup is not None else int(cfg["benchmark"]["warmup_iterations"])
     reps = args.reps if args.reps is not None else int(cfg["benchmark"]["performance_repetitions"])
@@ -326,22 +347,30 @@ def main() -> int:
         manifest_path = REPO_ROOT / manifest_path
 
     perf_limit = args.perf_limit if args.perf_limit is not None else int(cfg["benchmark"]["performance_subset_size"])
-    base_out_dir = args.output_dir or (REPO_ROOT / cfg["experiment"]["output_dir"])
+    default_out = "results/onnx_fp32" if backend == "onnx" else cfg["experiment"]["output_dir"]
+    base_out_dir = args.output_dir or (REPO_ROOT / default_out)
     if not base_out_dir.is_absolute():
         base_out_dir = REPO_ROOT / base_out_dir
 
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    exp_id = f"{cfg['experiment']['id']}_{device}_{timestamp}"
+    exp_prefix = "whisper-tiny-en-onnx-fp32" if backend == "onnx" else cfg["experiment"]["id"]
+    exp_id = f"{exp_prefix}_{device}_{timestamp}"
     run_dir = base_out_dir / f"{device}_{timestamp}"
     run_dir.mkdir(parents=True, exist_ok=True)
 
     set_reproducibility_seed(seed)
 
-    model_dir = REPO_ROOT / cfg["model"]["local_path"]
+    if args.model_dir is not None:
+        model_dir = args.model_dir if args.model_dir.is_absolute() else (REPO_ROOT / args.model_dir)
+    elif backend == "onnx":
+        model_dir = REPO_ROOT / "models/whisper-tiny-en-onnx-fp32"
+    else:
+        model_dir = REPO_ROOT / cfg["model"]["local_path"]
     sample_interval_s = float(cfg["benchmark"]["memory_sample_interval_s"])
 
     summary: dict[str, Any] = {
         "experiment_id": exp_id,
+        "backend": backend,
         "status": "running",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "mode": args.mode,
@@ -365,17 +394,27 @@ def main() -> int:
         summary["model_artifact_sha256"] = model_hashes
 
         rss_before = get_process_rss_bytes()
-        engine = PyTorchWhisperEngine(
-            model_dir=model_dir,
-            device=device,
-            cpu_threads=threads,
-            sampling_rate=int(cfg["audio"]["sampling_rate"]),
-            min_duration_s=float(cfg["audio"]["min_duration_s"]),
-            max_duration_s=float(cfg["audio"]["max_duration_s"]),
-            max_new_tokens=int(cfg["decoding"]["max_new_tokens"]),
-            disable_tf32=bool(cfg["runtime"]["disable_tf32"]),
-            float32_matmul_precision=str(cfg["runtime"]["float32_matmul_precision"]),
-        )
+        if backend == "onnx":
+            engine: ASREngine = ONNXWhisperEngine(
+                model_dir=model_dir,
+                cpu_threads=threads,
+                sampling_rate=int(cfg["audio"]["sampling_rate"]),
+                min_duration_s=float(cfg["audio"]["min_duration_s"]),
+                max_duration_s=float(cfg["audio"]["max_duration_s"]),
+                max_new_tokens=int(cfg["decoding"]["max_new_tokens"]),
+            )
+        else:
+            engine = PyTorchWhisperEngine(
+                model_dir=model_dir,
+                device=device,
+                cpu_threads=threads,
+                sampling_rate=int(cfg["audio"]["sampling_rate"]),
+                min_duration_s=float(cfg["audio"]["min_duration_s"]),
+                max_duration_s=float(cfg["audio"]["max_duration_s"]),
+                max_new_tokens=int(cfg["decoding"]["max_new_tokens"]),
+                disable_tf32=bool(cfg["runtime"]["disable_tf32"]),
+                float32_matmul_precision=str(cfg["runtime"]["float32_matmul_precision"]),
+            )
         load_time_s = engine.load()
         rss_after = get_process_rss_bytes()
         cuda_after_load = get_cuda_memory_snapshot(device)

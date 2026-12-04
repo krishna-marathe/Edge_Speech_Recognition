@@ -1,0 +1,55 @@
+{
+  "wer_parity_threshold_pp": 0.2,
+  "wer_within_threshold": true,
+  "wer_diff_pp": 0.0,
+  "accuracy_100_sample": {
+    "pytorch_cpu": {
+      "experiment_id": "whisper-tiny-en-fp32-baseline_cpu_20261204T180952Z",
+      "wer_percent": 6.1682,
+      "substitutions": 102,
+      "deletions": 7,
+      "insertions": 23,
+      "aggregate_inference_rtf": 0.169343,
+      "aggregate_end_to_end_rtf": 0.173186,
+      "inference_median_s": 1.2035,
+      "end_to_end_median_s": 1.2369,
+      "rss_sampled_peak_mb": 972.079,
+      "model_load_time_s": 0.828635,
+      "total_artifact_mb": 156.5624
+    },
+    "onnx_cpu": {
+      "experiment_id": "whisper-tiny-en-onnx-fp32_cpu_20261204T181939Z",
+      "wer_percent": 6.1682,
+      "substitutions": 102,
+      "deletions": 7,
+      "insertions": 23,
+      "aggregate_inference_rtf": 0.223273,
+      "aggregate_end_to_end_rtf": 0.227853,
+      "inference_median_s": 1.1503,
+      "end_to_end_median_s": 1.1819,
+      "rss_sampled_peak_mb": 1551.09,
+      "model_load_time_s": 1.29543,
+      "total_artifact_mb": 429.6352
+    }
+  },
+  "performance_5_sample": {
+    "pytorch_cpu": {
+      "experiment_id": "whisper-tiny-en-fp32-baseline_cpu_20261204T180124Z",
+      "aggregate_inference_rtf": 0.162778,
+      "aggregate_end_to_end_rtf": 0.165139,
+      "inference_median_s": 1.3305,
+      "inference_p95_s": 2.9099,
+      "end_to_end_median_s": 1.3478,
+      "rss_sampled_peak_mb": 969.601
+    },
+    "onnx_cpu": {
+      "experiment_id": "whisper-tiny-en-onnx-fp32_cpu_20261204T181704Z",
+      "aggregate_inference_rtf": 0.351472,
+      "aggregate_end_to_end_rtf": 0.355764,
+      "inference_median_s": 2.9756,
+      "inference_p95_s": 5.2947,
+      "end_to_end_median_s": 3.0266,
+      "rss_sampled_peak_mb": 1549.439
+    }
+  }
+}

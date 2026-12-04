@@ -28,16 +28,17 @@ The core research goal is to identify the quantization scheme and mobile runtime
   - Final Evaluation: `LibriSpeech test-clean` and `test-other`
   - Robustness: Controlled noisy speech and licensed accented speech
 
-## Current Verified Progress (Phase 0 & Phase 1 Dev Complete)
+## Current Verified Progress (Phase 0, Phase 1, & Phase 2 PC Complete)
 
 - **Environment**: Windows (PowerShell), Python 3.11.0 (`.venv`), NVIDIA RTX 2050 (4 GB VRAM, Driver 610.91 / CUDA 13.3 in `results/hardware_info.txt`), PyTorch `2.11.0+cu128`, Transformers `4.57.6`, Optimum `2.1.0`, Optimum ONNX `0.1.0`, ONNX `1.23.2`, ONNX Runtime `1.32.0`, Datasets `4.4.1`, NumPy `2.2.6`. All dependencies passed `pip check` and import verification.
-- **Model Downloaded**: `openai/whisper-tiny.en` saved locally in FP32 at `models/whisper-tiny-en-fp32/` (`37,760,256` parameters, `151.04 MB` raw FP32 weight size; `151,060,136` bytes `model.safetensors`, `156.56 MB` complete artifact directory).
-- **Phase 0 Smoke Test (`src/inference.py` on `data/sample.wav`)**:
-  - Audio duration: `4.872 s`, Inference latency: `2.044 s` (initial) / `3.084 s` (re-verified), Precision / Device: `torch.float32` / `cuda` (**not** a formal benchmark).
-- **Phase 1 Formal FP32 Benchmarks (`LibriSpeech dev-clean-100`, seed 42, 40 speakers)**:
-  - **5-sample CUDA (`cuda_20261204T180028Z`)**: WER `4.58%` (`S=4, D=0, I=2`), Performance (`3` warm-ups, `5` reps/clip) `inf_RTF=0.0704`, `e2e_RTF=0.0735`, `inf_median=0.4939 s`, `e2e_median=0.5165 s`, Peak CUDA allocated `191.73 MB`, Peak sampled RSS `1517.78 MB`.
-  - **5-sample CPU (`cpu_20261204T180124Z`, 4 threads)**: WER `4.58%` (`S=4, D=0, I=2`), Performance `inf_RTF=0.1628`, `e2e_RTF=0.1651`, `inf_median=1.3305 s`, `e2e_median=1.3478 s`, Peak sampled RSS `969.60 MB`.
-  - **100-sample CUDA (`cuda_20261204T180247Z`)**: WER `6.17%` (`S=102, D=7, I=23`, `2140` ref words, `766.96 s` audio), `inf_RTF=0.0759`, `e2e_RTF=0.0798`, Peak CUDA allocated `191.73 MB`, Peak sampled RSS `1514.57 MB`.
+- **Models**:
+  - PyTorch FP32 (`models/whisper-tiny-en-fp32/`): `37,760,256` params, `151.0601 MB` (`model.safetensors`), `156.5624 MB` complete dir.
+  - ONNX FP32 (`models/whisper-tiny-en-onnx-fp32/`): `encoder_model.onnx` (`32.8783 MB`), `decoder_model.onnx` (`197.9956 MB`), `decoder_with_past_model.onnx` (`193.2590 MB`), `429.6352 MB` complete dir (unmerged decoder weights).
+- **Phase 1 & Phase 2 Verified Benchmarks (`LibriSpeech dev-clean-100`, seed 42, 4 CPU threads)**:
+  - **PyTorch FP32 CUDA (100 samples)**: WER `6.17%` (`S=102, D=7, I=23`), `inf_RTF=0.0759`, `e2e_RTF=0.0798`, Peak CUDA `191.73 MB`.
+  - **PyTorch FP32 CPU (100 samples)**: WER `6.17%` (`S=102, D=7, I=23`), `inf_RTF=0.1693`, `e2e_RTF=0.1732`, `inf_median=1.2035 s`, Peak sampled RSS `972.08 MB`.
+  - **ONNX FP32 CPU (100 samples)**: WER `6.17%` (`S=102, D=7, I=23`, **0.0000 pp diff**), `inf_RTF=0.2233`, `e2e_RTF=0.2279`, `inf_median=1.1503 s`, Peak sampled RSS `1551.09 MB`.
+  - **5-sample Performance (`3` warm-ups, `5` reps/clip)**: PyTorch CPU `inf_RTF=0.1628` (`inf_median=1.3305 s`) vs. ONNX CPU `inf_RTF=0.3515` (`inf_median=2.9756 s`).
 
 ## Proposed Device Targets (Provisional)
 
@@ -103,4 +104,6 @@ ondevice_asr/
 - [Technology Stack & Rationale](docs/TECH_STACK.md)
 - [Experiment & Benchmarking Protocol](docs/EXPERIMENT_PROTOCOL.md)
 - [Project Status Tracker](docs/PROJECT_STATUS.md)
+- [ONNX Export & Validation](docs/ONNX_EXPORT.md)
+- [Android Deployment Plan](docs/ANDROID_DEPLOYMENT_PLAN.md)
 - [Agent & Engineering Rules](AGENTS.md)

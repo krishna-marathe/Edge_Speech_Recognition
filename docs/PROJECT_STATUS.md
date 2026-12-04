@@ -9,7 +9,7 @@ Last Updated: 2026-12-04
 | **Phase 0** | Environment setup & functional inference | **Completed** | `.venv` verified; FP32 model downloaded; CUDA smoke test passed |
 | **Foundation** | Project documentation & repo hygiene | **In Progress** | Creating `README.md`, `docs/*`, `AGENTS.md`, `.gitignore` |
 | **Phase 1** | Reproducible FP32 baseline & dataset prep | **Dev Complete** | Pipeline, tests, `dev-clean` manifests, 5-sample CPU/CUDA & 100-sample CUDA verified; full `test-*` & Android FP32 baselines pending |
-| **Phase 2** | ONNX export, encoder/decoder validation & early Android check | **Pending** | Depends on Phase 1 |
+| **Phase 2** | ONNX export, encoder/decoder validation & early Android check | **PC Complete** | Exported IR 8/Opset 18 graphs, 0.0000 pp WER diff on 100-sample CPU, mobile CPU EP recommended; real phone execution pending |
 | **Phase 3** | FP16 conversion & dynamic INT8 quantization | **Pending** | Depends on Phase 2 |
 | **Phase 4** | Static INT8 quantization with calibration data | **Pending** | Depends on Phase 1 & 2 |
 | **Phase 5** | Secondary mobile runtime conversion & validation | **Pending** | Likely requires isolated env for LiteRT/ExecuTorch |
@@ -44,11 +44,20 @@ Last Updated: 2026-12-04
   - 5-sample CPU (`cpu_20261204T180124Z`): WER `4.58%`, `inf_RTF=0.1628`, `e2e_RTF=0.1651`, Peak sampled RSS `969.60 MB`
   - 100-sample CUDA (`cuda_20261204T180247Z`): WER `6.17%` (`S=102, D=7, I=23`), `inf_RTF=0.0759`, `e2e_RTF=0.0798`, Peak CUDA `191.73 MB`
 
-## Pending Work (Next: Phase 2 & Remaining Baselines)
+## Completed Phase 2 Work (PC)
 
-- [ ] Optional: Run 100-sample CPU accuracy baseline (`eval/benchmark_fp32.py --device cpu --limit 100 --mode accuracy`).
-- [ ] Phase 2: Export `models/whisper-tiny-en-fp32/` to ONNX via `optimum-onnx` and validate encoder/decoder + KV-cache parity against these FP32 baselines.
-- [ ] Finalize physical Android device selection to lock mobile memory/latency/energy budgets before Phase 7.
+- [x] Complete 100-sample PyTorch FP32 CPU reference (`cpu_20261204T180952Z`): WER `6.17%`, `inf_RTF=0.1693`, `e2e_RTF=0.1732`, Peak sampled RSS `972.08 MB`.
+- [x] Exported `models/whisper-tiny-en-onnx-fp32/` (`encoder_model.onnx` `32.88 MB`, `decoder_model.onnx` `198.00 MB`, `decoder_with_past_model.onnx` `193.26 MB`; `429.64 MB` total) via `export/export_onnx.py`.
+- [x] Graph inspection (`export/inspect_onnx.py`) and mobile usability check passed (`IR=8`, `opset=18`, `ai.onnx` only, CPU EP recommended).
+- [x] Numerical & transcription parity (`export/validate_onnx.py`): encoder `max_abs_diff=2.62e-5`, decoder logits `max_abs_diff=5.34e-5`, exact `sample.wav` transcription match.
+- [x] 100-sample ONNX CPU accuracy (`cpu_20261204T181939Z`): WER `6.17%` (`0.0000 pp` diff), `inf_RTF=0.2233`, Peak sampled RSS `1551.09 MB`.
+- [x] 5-sample ONNX CPU performance (`cpu_20261204T181704Z`): `inf_RTF=0.3515`, `inf_median=2.9756 s`.
+- [x] Comparison generated: `results/onnx_fp32/comparison_pt_vs_onnx_cpu.{json,csv}`.
+
+## Pending Work (Next: Phase 3)
+
+- [ ] Phase 3: FP16 conversion and Dynamic INT8 quantization on ONNX encoder/decoder graphs.
+- [ ] Physical Android device provisioning (`8 GB RAM / 128 GB storage`) and Gradle/Android SDK setup for Phase 7.
 
 ## Known Risks & Blockers
 
