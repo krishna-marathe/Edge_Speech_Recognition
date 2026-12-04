@@ -1,0 +1,73 @@
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Large model checkpoints & exported binaries
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+*.tflite
+*.pte
+*.mlmodel
+
+# Datasets & large audio files (keep small fixture data/sample.wav)
+data/*
+!data/sample.wav
+!data/manifests/
+!data/README.md
+*.flac
+*.mp3
+*.ogg
+*.tar.gz
+*.zip
+
+# Hugging Face / Torch / Pip caches
+.cache/
+huggingface/
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Android Studio / Gradle build artifacts (for mobile/)
+mobile/.gradle/
+mobile/build/
+mobile/*/build/
+mobile/local.properties
+mobile/*.iml
+mobile/.cxx/
+
+# Temporary artifacts & logs
+tmp/
+temp/
+*.tmp
+*.log
