@@ -1,0 +1,563 @@
+{
+  "timestamp_utc": "2026-12-04T18:45:59.621811+00:00",
+  "source_dir": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-onnx-fp32",
+  "output_dir": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-onnx-int8-perchannel",
+  "per_channel": true,
+  "weight_type": "QuantType.QInt8",
+  "op_types_to_quantize": [
+    "MatMul",
+    "Gemm"
+  ],
+  "extra_options": {
+    "WeightSymmetric": true,
+    "ActivationSymmetric": false,
+    "MatMulConstBOnly": true
+  },
+  "merge_status": "merged_successfully",
+  "merge_error": null,
+  "coverage_per_graph": [
+    {
+      "file_name": "decoder_model_merged.onnx",
+      "quantized_initializer_count": 44,
+      "quantized_weight_bytes": 29406744,
+      "remaining_fp32_weight_bytes": 80458752,
+      "scale_and_zp_tensor_count": 41,
+      "int8_weight_byte_coverage_pct": 26.77,
+      "dtype_bytes": {
+        "FLOAT": 80746080,
+        "INT8": 29406744
+      },
+      "dtype_counts": {
+        "FLOAT": 101,
+        "INT8": 44
+      },
+      "int8_operator_counts": {
+        "MatMulInteger": 74,
+        "DynamicQuantizeLinear": 51
+      },
+      "subgraph_key_ops": {
+        "main": {},
+        "main/If#0.else_branch": {
+          "MatMulInteger": 41,
+          "DynamicQuantizeLinear": 26,
+          "MatMul": 16,
+          "Softmax": 8,
+          "LayerNormalization": 13
+        },
+        "main/If#0.then_branch": {
+          "MatMulInteger": 33,
+          "DynamicQuantizeLinear": 25,
+          "MatMul": 16,
+          "Softmax": 8,
+          "LayerNormalization": 13
+        }
+      }
+    },
+    {
+      "file_name": "encoder_model.onnx",
+      "quantized_initializer_count": 48,
+      "quantized_weight_bytes": 7091712,
+      "remaining_fp32_weight_bytes": 4521984,
+      "scale_and_zp_tensor_count": 24,
+      "int8_weight_byte_coverage_pct": 61.06,
+      "dtype_bytes": {
+        "FLOAT": 4577280,
+        "INT8": 7091712
+      },
+      "dtype_counts": {
+        "FLOAT": 67,
+        "INT8": 48
+      },
+      "int8_operator_counts": {
+        "MatMulInteger": 24,
+        "DynamicQuantizeLinear": 16
+      },
+      "subgraph_key_ops": {
+        "main": {
+          "MatMulInteger": 24,
+          "DynamicQuantizeLinear": 16,
+          "MatMul": 8,
+          "Conv": 2,
+          "Softmax": 4,
+          "LayerNormalization": 9
+        }
+      }
+    }
+  ],
+  "graph_inspection": {
+    "timestamp_utc": "2026-12-04T18:45:59.621811+00:00",
+    "model_dir": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-onnx-int8-perchannel",
+    "onnx_graph_count": 2,
+    "total_onnx_bytes": 122242371,
+    "total_onnx_mb": 122.2424,
+    "supporting_assets_bytes": 5502258,
+    "supporting_assets_mb": 5.5023,
+    "complete_deployment_bytes": 127744629,
+    "complete_deployment_mb": 127.7446,
+    "graphs": [
+      {
+        "file_name": "decoder_model_merged.onnx",
+        "file_size_bytes": 110484096,
+        "file_size_mb": 110.4841,
+        "sha256": "9f09a5bffd8c49446b63599c00a7c1e6f80cfdf5707cdd54e9ed235613f55ece",
+        "ir_version": 9,
+        "producer_name": "optimum-onnx",
+        "producer_version": "",
+        "opsets": [
+          {
+            "domain": "ai.onnx",
+            "version": 18
+          }
+        ],
+        "operator_domains": [
+          "ai.onnx"
+        ],
+        "inputs": [
+          {
+            "name": "input_ids",
+            "dtype": "INT64",
+            "shape": [
+              "batch_size",
+              "decoder_sequence_length"
+            ]
+          },
+          {
+            "name": "encoder_hidden_states",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              "encoder_sequence_length",
+              384
+            ]
+          },
+          {
+            "name": "past_key_values.0.decoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.0.decoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.0.encoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.0.encoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.1.decoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.1.decoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.1.encoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.1.encoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.2.decoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.2.decoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.2.encoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.2.encoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.3.decoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.3.decoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.3.encoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "past_key_values.3.encoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "use_cache_branch",
+            "dtype": "BOOL",
+            "shape": [
+              1
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "logits",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              "decoder_sequence_length",
+              51864
+            ]
+          },
+          {
+            "name": "present.0.decoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length + decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.0.decoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length + decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.0.encoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.0.encoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.1.decoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length + decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.1.decoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length + decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.1.encoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.1.encoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.2.decoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length + decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.2.decoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length + decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.2.encoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.2.encoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.3.decoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length + decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.3.decoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "past_decoder_sequence_length + decoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.3.encoder.key",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          },
+          {
+            "name": "present.3.encoder.value",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              6,
+              "encoder_sequence_length",
+              64
+            ]
+          }
+        ],
+        "initializer_count": 145,
+        "initializer_storage_bytes": 110152824,
+        "initializer_storage_mb": 110.1528,
+        "node_count": 1,
+        "operator_counts": {
+          "If": 1
+        },
+        "key_operator_counts": {},
+        "external_data_files": [],
+        "onnx_checker_passed": true,
+        "onnx_checker_error": null,
+        "ort_session_init_passed": true,
+        "ort_session_init_error": null
+      },
+      {
+        "file_name": "encoder_model.onnx",
+        "file_size_bytes": 11758275,
+        "file_size_mb": 11.7583,
+        "sha256": "b6fc8ddf36351e30bb9a07443e33fbee0a1ccc02f946e9712c0c49deb8d55c9b",
+        "ir_version": 8,
+        "producer_name": "onnx.quantize",
+        "producer_version": "0.1.0",
+        "opsets": [
+          {
+            "domain": "ai.onnx",
+            "version": 18
+          }
+        ],
+        "operator_domains": [
+          "ai.onnx"
+        ],
+        "inputs": [
+          {
+            "name": "input_features",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              80,
+              3000
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "last_hidden_state",
+            "dtype": "FLOAT",
+            "shape": [
+              "batch_size",
+              1500,
+              384
+            ]
+          }
+        ],
+        "initializer_count": 115,
+        "initializer_storage_bytes": 11668992,
+        "initializer_storage_mb": 11.669,
+        "node_count": 393,
+        "operator_counts": {
+          "Add": 35,
+          "Cast": 24,
+          "Concat": 16,
+          "Constant": 98,
+          "Conv": 2,
+          "Div": 6,
+          "DynamicQuantizeLinear": 16,
+          "Erf": 6,
+          "Gather": 8,
+          "LayerNormalization": 9,
+          "MatMul": 8,
+          "MatMulInteger": 24,
+          "Mul": 72,
+          "Reshape": 16,
+          "Shape": 8,
+          "Softmax": 4,
+          "Transpose": 17,
+          "Unsqueeze": 24
+        },
+        "key_operator_counts": {
+          "MatMul": 8,
+          "Conv": 2,
+          "Softmax": 4,
+          "LayerNormalization": 9
+        },
+        "external_data_files": [],
+        "onnx_checker_passed": true,
+        "onnx_checker_error": null,
+        "ort_session_init_passed": true,
+        "ort_session_init_error": null
+      }
+    ]
+  }
+}

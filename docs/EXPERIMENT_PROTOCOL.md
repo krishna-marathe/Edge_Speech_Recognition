@@ -25,7 +25,7 @@ All baselines and quantized variants must use identical:
 - Use `jiwer` (`4.0.0`) with an identical text normalization pipeline applied to **both** reference transcripts and model hypotheses:
   - Lowercasing, punctuation removal, whitespace collapsing, and standardized English number/contraction normalization (e.g., Whisper English text normalizer or documented `jiwer` transform).
 - **Whisper English Normalizer Note**: `EnglishTextNormalizer` converts English number words to digits (e.g., `"twenty-one"` -> `"21"`), and `normalizer.json` from `models/whisper-tiny-en-fp32/` is loaded consistently for both references and predictions.
-- **Future ONNX & Quantized Baseline Comparison**: `src/onnx_asr_engine.py` (`ONNXWhisperEngine`) implements `ASREngine` and is validated against `results/fp32/cpu_20261204T180952Z` (`6.1682%` WER, `0.0000 pp` diff). All Phase 3–6 quantized ONNX models must be evaluated against both the PyTorch FP32 CPU reference and the ONNX FP32 CPU baseline (`results/onnx_fp32/cpu_20261204T181939Z`) using `eval/compare_backends.py`.
+- **ORT Session Threading Standard**: Starting in Phase 3, all ONNX Runtime CPU benchmarks pin `intra_op_num_threads=4`, `inter_op_num_threads=1`, `ORT_SEQUENTIAL`, `ORT_ENABLE_ALL`, and `session.intra_op.allow_spinning=0` to prevent idle session thread-pool spinning across Whisper's separate encoder/decoder sessions.
   - Absolute WER delta (`WER_quantized - WER_fp32` in percentage points)
   - Relative WER change (%)
 

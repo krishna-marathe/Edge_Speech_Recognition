@@ -1,0 +1,7 @@
+label,experiment_id,total_artifact_bytes,total_artifact_mb,graph_only_mb,compression_vs_unmerged_onnx,compression_vs_compact_onnx,reduction_vs_unmerged_pct,reduction_vs_compact_pct,wer_percent,wer_delta_vs_pt_pp,substitutions,deletions,insertions,perf_inf_rtf,perf_e2e_rtf,perf_inf_median_s,perf_inf_p95_s,perf_e2e_median_s,speedup_vs_compact_fp32,load_time_s,rss_sampled_peak_mb
+PyTorch FP32 CPU,whisper-tiny-en-fp32-baseline_cpu_20261204T180952Z,156562394,156.56,151.06,2.744,1.002,63.56,0.17,6.1682,0.0,102,7,23,0.162778,0.165139,1.3305,2.9099,1.3478,0.911,0.8286,969.6
+ONNX FP32 Unmerged,whisper-tiny-en-onnx-fp32_cpu_20261204T181939Z,429635191,429.64,424.13,1.0,0.365,0.0,-173.95,6.1682,0.0,102,7,23,0.351472,0.355764,2.9756,5.2947,3.0266,0.407,1.2954,1549.44
+ONNX FP32 Compact,whisper-tiny-en-onnx-fp32_cpu_20261204T183755Z,156828154,156.83,151.33,2.74,1.0,63.5,0.0,6.1682,0.0,102,7,23,0.150951,0.15358,1.2122,2.4668,1.2367,1.0,1.9784,1513.56
+ONNX FP16-Storage,whisper-tiny-en-onnx-fp32_cpu_20261204T184648Z,217927760,217.93,212.43,1.971,0.72,49.28,-38.96,6.1682,0.0,102,7,23,0.110633,0.112507,1.034,1.3473,1.0501,1.172,2.2328,1504.23
+ONNX DynINT8 PerTensor,whisper-tiny-en-onnx-fp32_cpu_20261204T184948Z,127336213,127.34,121.83,3.374,1.232,70.36,18.81,6.4953,0.3271,106,8,25,0.103912,0.10619,0.872,1.6608,0.8932,1.39,1.9954,1078.47
+ONNX DynINT8 PerChannel,whisper-tiny-en-onnx-fp32_cpu_20261204T185222Z,127744629,127.74,122.24,3.363,1.228,70.27,18.54,6.215,0.0468,100,10,23,0.092081,0.094227,0.7658,1.4771,0.7932,1.583,1.6924,1074.93

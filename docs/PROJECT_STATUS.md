@@ -10,7 +10,7 @@ Last Updated: 2026-12-04
 | **Foundation** | Project documentation & repo hygiene | **In Progress** | Creating `README.md`, `docs/*`, `AGENTS.md`, `.gitignore` |
 | **Phase 1** | Reproducible FP32 baseline & dataset prep | **Dev Complete** | Pipeline, tests, `dev-clean` manifests, 5-sample CPU/CUDA & 100-sample CUDA verified; full `test-*` & Android FP32 baselines pending |
 | **Phase 2** | ONNX export, encoder/decoder validation & early Android check | **PC Complete** | Exported IR 8/Opset 18 graphs, 0.0000 pp WER diff on 100-sample CPU, mobile CPU EP recommended; real phone execution pending |
-| **Phase 3** | FP16 conversion & dynamic INT8 quantization | **Pending** | Depends on Phase 2 |
+| **Phase 3** | FP16 conversion & dynamic INT8 quantization | **PC Complete** | Compact FP32 (`156.83 MB`, `6.17%`), FP16-storage (`217.93 MB`, `6.17%`), DynINT8 per-channel (`127.74 MB`, `6.21%`, `0.0921` RTF) |
 | **Phase 4** | Static INT8 quantization with calibration data | **Pending** | Depends on Phase 1 & 2 |
 | **Phase 5** | Secondary mobile runtime conversion & validation | **Pending** | Likely requires isolated env for LiteRT/ExecuTorch |
 | **Phase 6** | Layer sensitivity analysis & selective-precision quantization | **Pending** | Depends on Phase 3 & 4 |
@@ -54,10 +54,19 @@ Last Updated: 2026-12-04
 - [x] 5-sample ONNX CPU performance (`cpu_20261204T181704Z`): `inf_RTF=0.3515`, `inf_median=2.9756 s`.
 - [x] Comparison generated: `results/onnx_fp32/comparison_pt_vs_onnx_cpu.{json,csv}`.
 
-## Pending Work (Next: Phase 3)
+## Completed Phase 3 Work (PC)
 
-- [ ] Phase 3: FP16 conversion and Dynamic INT8 quantization on ONNX encoder/decoder graphs.
-- [ ] Physical Android device provisioning (`8 GB RAM / 128 GB storage`) and Gradle/Android SDK setup for Phase 7.
+- [x] Weight duplication analysis (`export/analyze_weights.py`): `193.15 MB` (`45.57%`) cross-graph duplication + `79.66 MB` tied embed/LM-head transpose.
+- [x] Compact FP32 (`models/whisper-tiny-en-onnx-fp32-compact/`): `156.83 MB` (`-63.50%`), `6.17%` WER, `inf_RTF=0.1510`.
+- [x] ORT speed diagnosis (`eval/diagnose_ort_perf.py`): `session.intra_op.allow_spinning=0` eliminated multi-session spin contention (`3.29x` speedup on compact FP32 at 4 threads).
+- [x] FP16 conversion (`quant/fp16.py`): `217.93 MB` (unmerged; `If` subgraph limitation documented), `6.17%` WER, `inf_RTF=0.1106`.
+- [x] Dynamic INT8 (`quant/dynamic_int8.py`): quantized separate graphs then merged (`per-channel`: `127.74 MB`, `6.21%` WER / `+0.05 pp`, `inf_RTF=0.0921`, `inf_median=0.7658 s`).
+- [x] Charts and comparison reports generated in `results/phase3/`. All 19 unit tests + 6 integration tests passing.
+
+## Pending Work (Next: Phase 4)
+
+- [ ] Phase 4: Static INT8 quantization using disjoint `LibriSpeech train-clean-100` calibration data.
+- [ ] Phase 6: Compress FP32 `embed_tokens.weight` (`79.66 MB`) + selective-precision to reach `<= 60 MB` target.
 
 ## Known Risks & Blockers
 

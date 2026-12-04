@@ -1,0 +1,54 @@
+base_config:
+  experiment:
+    id: whisper-tiny-en-fp32-baseline
+    description: Formal FP32 baseline benchmark for openai/whisper-tiny.en
+    output_dir: results/fp32
+    seed: 42
+  model:
+    id: openai/whisper-tiny.en
+    local_path: models/whisper-tiny-en-fp32
+    precision: fp32
+  runtime:
+    supported_devices:
+    - cpu
+    - cuda
+    default_device: cuda
+    cpu_threads: 4
+    disable_tf32: true
+    float32_matmul_precision: highest
+  audio:
+    sampling_rate: 16000
+    mono: true
+    batch_size: 1
+    max_duration_s: 30.0
+    min_duration_s: 0.01
+  decoding:
+    do_sample: false
+    num_beams: 1
+    max_new_tokens: 224
+    preserve_model_generation_config: true
+  benchmark:
+    warmup_iterations: 3
+    performance_repetitions: 5
+    performance_subset_size: 5
+    memory_sample_interval_s: 0.02
+    separate_inference_and_e2e_timing: true
+  dataset:
+    name: LibriSpeech
+    dev_split: dev-clean
+    raw_dir: data/raw/LibriSpeech
+    archives_dir: data/downloads
+    manifests_dir: data/manifests
+    dev_manifest_full: data/manifests/dev-clean.csv
+    dev_manifest_subset: data/manifests/dev-clean-100.csv
+    dev_subset_size: 100
+cli_overrides:
+  device: cpu
+  threads: 4
+  warmup: 3
+  reps: 5
+  seed: 42
+  limit: 100
+  perf_limit: 5
+  mode: both
+  manifest: C:\Users\marat\Downloads\3 rd Year\ondevice_asr\data\manifests\dev-clean-100.csv

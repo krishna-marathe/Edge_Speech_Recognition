@@ -1,0 +1,211 @@
+{
+  "comparison_rows": [
+    {
+      "label": "PyTorch FP32 CPU",
+      "experiment_id": "whisper-tiny-en-fp32-baseline_cpu_20261204T180952Z",
+      "total_artifact_bytes": 156562394,
+      "total_artifact_mb": 156.56,
+      "graph_only_mb": 151.06,
+      "compression_vs_unmerged_onnx": 2.744,
+      "compression_vs_compact_onnx": 1.002,
+      "reduction_vs_unmerged_pct": 63.56,
+      "reduction_vs_compact_pct": 0.17,
+      "wer_percent": 6.1682,
+      "wer_delta_vs_pt_pp": 0.0,
+      "substitutions": 102,
+      "deletions": 7,
+      "insertions": 23,
+      "perf_inf_rtf": 0.162778,
+      "perf_e2e_rtf": 0.165139,
+      "perf_inf_median_s": 1.3305,
+      "perf_inf_p95_s": 2.9099,
+      "perf_e2e_median_s": 1.3478,
+      "speedup_vs_compact_fp32": 0.911,
+      "load_time_s": 0.8286,
+      "rss_sampled_peak_mb": 969.6
+    },
+    {
+      "label": "ONNX FP32 Unmerged",
+      "experiment_id": "whisper-tiny-en-onnx-fp32_cpu_20261204T181939Z",
+      "total_artifact_bytes": 429635191,
+      "total_artifact_mb": 429.64,
+      "graph_only_mb": 424.13,
+      "compression_vs_unmerged_onnx": 1.0,
+      "compression_vs_compact_onnx": 0.365,
+      "reduction_vs_unmerged_pct": 0.0,
+      "reduction_vs_compact_pct": -173.95,
+      "wer_percent": 6.1682,
+      "wer_delta_vs_pt_pp": 0.0,
+      "substitutions": 102,
+      "deletions": 7,
+      "insertions": 23,
+      "perf_inf_rtf": 0.351472,
+      "perf_e2e_rtf": 0.355764,
+      "perf_inf_median_s": 2.9756,
+      "perf_inf_p95_s": 5.2947,
+      "perf_e2e_median_s": 3.0266,
+      "speedup_vs_compact_fp32": 0.407,
+      "load_time_s": 1.2954,
+      "rss_sampled_peak_mb": 1549.44
+    },
+    {
+      "label": "ONNX FP32 Compact",
+      "experiment_id": "whisper-tiny-en-onnx-fp32_cpu_20261204T183755Z",
+      "total_artifact_bytes": 156828154,
+      "total_artifact_mb": 156.83,
+      "graph_only_mb": 151.33,
+      "compression_vs_unmerged_onnx": 2.74,
+      "compression_vs_compact_onnx": 1.0,
+      "reduction_vs_unmerged_pct": 63.5,
+      "reduction_vs_compact_pct": 0.0,
+      "wer_percent": 6.1682,
+      "wer_delta_vs_pt_pp": 0.0,
+      "substitutions": 102,
+      "deletions": 7,
+      "insertions": 23,
+      "perf_inf_rtf": 0.150951,
+      "perf_e2e_rtf": 0.15358,
+      "perf_inf_median_s": 1.2122,
+      "perf_inf_p95_s": 2.4668,
+      "perf_e2e_median_s": 1.2367,
+      "speedup_vs_compact_fp32": 1.0,
+      "load_time_s": 1.9784,
+      "rss_sampled_peak_mb": 1513.56
+    },
+    {
+      "label": "ONNX FP16-Storage",
+      "experiment_id": "whisper-tiny-en-onnx-fp32_cpu_20261204T184648Z",
+      "total_artifact_bytes": 217927760,
+      "total_artifact_mb": 217.93,
+      "graph_only_mb": 212.43,
+      "compression_vs_unmerged_onnx": 1.971,
+      "compression_vs_compact_onnx": 0.72,
+      "reduction_vs_unmerged_pct": 49.28,
+      "reduction_vs_compact_pct": -38.96,
+      "wer_percent": 6.1682,
+      "wer_delta_vs_pt_pp": 0.0,
+      "substitutions": 102,
+      "deletions": 7,
+      "insertions": 23,
+      "perf_inf_rtf": 0.110633,
+      "perf_e2e_rtf": 0.112507,
+      "perf_inf_median_s": 1.034,
+      "perf_inf_p95_s": 1.3473,
+      "perf_e2e_median_s": 1.0501,
+      "speedup_vs_compact_fp32": 1.172,
+      "load_time_s": 2.2328,
+      "rss_sampled_peak_mb": 1504.23
+    },
+    {
+      "label": "ONNX DynINT8 PerTensor",
+      "experiment_id": "whisper-tiny-en-onnx-fp32_cpu_20261204T184948Z",
+      "total_artifact_bytes": 127336213,
+      "total_artifact_mb": 127.34,
+      "graph_only_mb": 121.83,
+      "compression_vs_unmerged_onnx": 3.374,
+      "compression_vs_compact_onnx": 1.232,
+      "reduction_vs_unmerged_pct": 70.36,
+      "reduction_vs_compact_pct": 18.81,
+      "wer_percent": 6.4953,
+      "wer_delta_vs_pt_pp": 0.3271,
+      "substitutions": 106,
+      "deletions": 8,
+      "insertions": 25,
+      "perf_inf_rtf": 0.103912,
+      "perf_e2e_rtf": 0.10619,
+      "perf_inf_median_s": 0.872,
+      "perf_inf_p95_s": 1.6608,
+      "perf_e2e_median_s": 0.8932,
+      "speedup_vs_compact_fp32": 1.39,
+      "load_time_s": 1.9954,
+      "rss_sampled_peak_mb": 1078.47
+    },
+    {
+      "label": "ONNX DynINT8 PerChannel",
+      "experiment_id": "whisper-tiny-en-onnx-fp32_cpu_20261204T185222Z",
+      "total_artifact_bytes": 127744629,
+      "total_artifact_mb": 127.74,
+      "graph_only_mb": 122.24,
+      "compression_vs_unmerged_onnx": 3.363,
+      "compression_vs_compact_onnx": 1.228,
+      "reduction_vs_unmerged_pct": 70.27,
+      "reduction_vs_compact_pct": 18.54,
+      "wer_percent": 6.215,
+      "wer_delta_vs_pt_pp": 0.0468,
+      "substitutions": 100,
+      "deletions": 10,
+      "insertions": 23,
+      "perf_inf_rtf": 0.092081,
+      "perf_e2e_rtf": 0.094227,
+      "perf_inf_median_s": 0.7658,
+      "perf_inf_p95_s": 1.4771,
+      "perf_e2e_median_s": 0.7932,
+      "speedup_vs_compact_fp32": 1.583,
+      "load_time_s": 1.6924,
+      "rss_sampled_peak_mb": 1074.93
+    }
+  ],
+  "mobile_usability_checks": {
+    "onnx_fp32_compact": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "onnx_fp16": {
+      "decoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "decoder_with_past_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "onnx_int8_pertensor": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "onnx_int8_perchannel": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    }
+  },
+  "generated_charts": [
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase3\\charts\\model_size_comparison.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase3\\charts\\wer_comparison.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase3\\charts\\latency_comparison.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase3\\charts\\memory_comparison.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase3\\charts\\wer_vs_latency.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase3\\charts\\wer_vs_model_size.png"
+  ]
+}

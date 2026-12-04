@@ -29,5 +29,5 @@ Ran `python -m onnxruntime.tools.check_onnx_model_mobile_usability` on all three
    - Steps `1..N`: Loop `decoder_with_past_model` feeding greedy `argmax` token + `past_key_values.*` (note: encoder cross-attention KVs are static across decoding steps and can be reused directly) until `eos_token_id` (`50256`) or `max_new_tokens`.
 4. **Tokenizer**: Lightweight Kotlin BPE decoder using `vocab.json` + `merges.txt` + `suppress_tokens` / `begin_suppress_tokens` masks from `generation_config.json`.
 5. **Memory & Threading Risks**:
-   - Unquantized FP32 ONNX (`429.64 MB` on disk, `~1.55 GB` PC RSS) exceeds the provisional `<= 60 MB` disk and `<= 300 MB` RAM budgets, confirming that Phase 3–6 quantization (and/or decoder merging) is mandatory before Android deployment.
+   - Unquantized ONNX FP32 (`429.64 MB`) and Phase 3 Dynamic INT8 (`127.74 MB`, due to `79.66 MB` FP32 `embed_tokens.weight`) both exceed the provisional `<= 60 MB` disk budget, confirming that Phase 6 embedding compression / selective-precision quantization is required to meet the `<= 60 MB` target.
    - Configure `OrtSession.SessionOptions.setIntraOpNumThreads(...)` (benchmarked in Phase 8 thread-scaling tests).

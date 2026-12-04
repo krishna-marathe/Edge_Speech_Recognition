@@ -1,0 +1,43 @@
+phase3:
+  output_dir: "results/phase3"
+  seed: 42
+  cpu_threads_sweep: [1, 2, 4]
+  default_cpu_threads: 4
+  warmup_iterations: 3
+  performance_repetitions: 5
+  performance_subset_size: 5
+  dev_manifest: "data/manifests/dev-clean-100.csv"
+  dev_limit: 100
+
+models:
+  pytorch_fp32: "models/whisper-tiny-en-fp32"
+  onnx_fp32_unmerged: "models/whisper-tiny-en-onnx-fp32"
+  onnx_fp32_compact: "models/whisper-tiny-en-onnx-fp32-compact"
+  onnx_fp16: "models/whisper-tiny-en-onnx-fp16"
+  onnx_int8_per_tensor: "models/whisper-tiny-en-onnx-int8-pertensor"
+  onnx_int8_per_channel: "models/whisper-tiny-en-onnx-int8-perchannel"
+
+fp16:
+  keep_io_types: true
+  min_positive_val: 1.0e-7
+  max_finite_val: 1.0e4
+  op_block_list:
+    - "Softmax"
+    - "LayerNormalization"
+    - "SimplifiedLayerNormalization"
+    - "Range"
+    - "Where"
+    - "Resize"
+
+dynamic_int8:
+  weight_type: "QInt8"
+  op_types_to_quantize:
+    - "MatMul"
+    - "Gemm"
+  exclude_op_types:
+    - "Conv"
+    - "Softmax"
+    - "LayerNormalization"
+  extra_options:
+    WeightSymmetric: true
+    ActivationSymmetric: false

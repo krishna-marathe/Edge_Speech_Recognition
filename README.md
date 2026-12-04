@@ -38,7 +38,11 @@ The core research goal is to identify the quantization scheme and mobile runtime
   - **PyTorch FP32 CUDA (100 samples)**: WER `6.17%` (`S=102, D=7, I=23`), `inf_RTF=0.0759`, `e2e_RTF=0.0798`, Peak CUDA `191.73 MB`.
   - **PyTorch FP32 CPU (100 samples)**: WER `6.17%` (`S=102, D=7, I=23`), `inf_RTF=0.1693`, `e2e_RTF=0.1732`, `inf_median=1.2035 s`, Peak sampled RSS `972.08 MB`.
   - **ONNX FP32 CPU (100 samples)**: WER `6.17%` (`S=102, D=7, I=23`, **0.0000 pp diff**), `inf_RTF=0.2233`, `e2e_RTF=0.2279`, `inf_median=1.1503 s`, Peak sampled RSS `1551.09 MB`.
-  - **5-sample Performance (`3` warm-ups, `5` reps/clip)**: PyTorch CPU `inf_RTF=0.1628` (`inf_median=1.3305 s`) vs. ONNX CPU `inf_RTF=0.3515` (`inf_median=2.9756 s`).
+- **Phase 3 Verified Results (`dev-clean-100`, 4 CPU threads, `allow_spinning=False`)**:
+  - **ONNX FP32 Compact**: `156.83 MB` (`-63.50%` vs unmerged `429.64 MB`), `6.17%` WER, `inf_RTF=0.1510` (`inf_median=1.2122 s`).
+  - **ONNX FP16-Storage**: `217.93 MB` (unmerged; CPU FP16-storage/FP32-compute), `6.17%` WER, `inf_RTF=0.1106` (`inf_median=1.0340 s`).
+  - **ONNX Dynamic INT8 Per-Tensor**: `127.34 MB`, `6.50%` WER (`+0.33 pp`), `inf_RTF=0.1039` (`inf_median=0.8720 s`).
+  - **ONNX Dynamic INT8 Per-Channel**: `127.74 MB`, `6.21%` WER (`+0.05 pp`), `inf_RTF=0.0921` (`inf_median=0.7658 s`, `1.58x` speedup vs Compact FP32).
 
 ## Proposed Device Targets (Provisional)
 
@@ -106,4 +110,7 @@ ondevice_asr/
 - [Project Status Tracker](docs/PROJECT_STATUS.md)
 - [ONNX Export & Validation](docs/ONNX_EXPORT.md)
 - [Android Deployment Plan](docs/ANDROID_DEPLOYMENT_PLAN.md)
+- [Graph Optimization & Speed Diagnosis](docs/GRAPH_OPTIMIZATION.md)
+- [FP16 Conversion](docs/FP16_CONVERSION.md)
+- [Dynamic INT8 Quantization](docs/DYNAMIC_QUANTIZATION.md)
 - [Agent & Engineering Rules](AGENTS.md)

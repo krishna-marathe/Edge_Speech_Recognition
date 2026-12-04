@@ -22,6 +22,7 @@ class ONNXWhisperEngine(ASREngine):
         model_dir: str | Path,
         cpu_threads: int = 4,
         inter_op_threads: int = 1,
+        allow_spinning: bool = False,
         sampling_rate: int = 16000,
         min_duration_s: float = 0.01,
         max_duration_s: float = 30.0,
@@ -32,6 +33,7 @@ class ONNXWhisperEngine(ASREngine):
         self.device = "cpu"
         self.cpu_threads = int(cpu_threads)
         self.inter_op_threads = int(inter_op_threads)
+        self.allow_spinning = bool(allow_spinning)
         self.sampling_rate = int(sampling_rate)
         self.min_duration_s = float(min_duration_s)
         self.max_duration_s = float(max_duration_s)
@@ -50,11 +52,14 @@ class ONNXWhisperEngine(ASREngine):
         opts.inter_op_num_threads = self.inter_op_threads
         opts.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
         opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        if not self.allow_spinning:
+            opts.add_session_config_entry("session.intra_op.allow_spinning", "0")
 
         self._session_settings = {
             "provider": "CPUExecutionProvider",
             "intra_op_num_threads": self.cpu_threads,
             "inter_op_num_threads": self.inter_op_threads,
+            "allow_spinning": self.allow_spinning,
             "execution_mode": "ORT_SEQUENTIAL",
             "graph_optimization_level": "ORT_ENABLE_ALL",
             "use_io_binding": False,

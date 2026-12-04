@@ -1,0 +1,974 @@
+{
+  "timestamp_utc": "2026-12-04T18:27:29.667387+00:00",
+  "model_dir": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-onnx-fp32",
+  "summary": {
+    "total_onnx_files": 3,
+    "total_initializer_count": 257,
+    "total_initializer_bytes": 423849984,
+    "unique_initializer_count": 168,
+    "unique_initializer_bytes": 230704128,
+    "duplicated_initializer_bytes": 193145856,
+    "duplication_ratio_pct": 45.57,
+    "cross_graph_duplicate_tensor_count": 89
+  },
+  "per_graph": {
+    "decoder_model.onnx": {
+      "file_size_bytes": 197995600,
+      "initializer_count": 101,
+      "initializer_bytes": 197870592,
+      "dtype_bytes": {
+        "FLOAT": 197870592
+      },
+      "dtype_counts": {
+        "FLOAT": 101
+      },
+      "subgraph_count": 1,
+      "subgraphs": [
+        {
+          "subgraph_path": "main",
+          "initializer_count": 101,
+          "initializer_bytes": 197870592,
+          "node_count": 657
+        }
+      ],
+      "within_graph_duplicates": [],
+      "large_constant_nodes_ge_1kb": []
+    },
+    "decoder_with_past_model.onnx": {
+      "file_size_bytes": 193258995,
+      "initializer_count": 89,
+      "initializer_bytes": 193145856,
+      "dtype_bytes": {
+        "FLOAT": 193145856
+      },
+      "dtype_counts": {
+        "FLOAT": 89
+      },
+      "subgraph_count": 1,
+      "subgraphs": [
+        {
+          "subgraph_path": "main",
+          "initializer_count": 89,
+          "initializer_bytes": 193145856,
+          "node_count": 594
+        }
+      ],
+      "within_graph_duplicates": [],
+      "large_constant_nodes_ge_1kb": []
+    },
+    "encoder_model.onnx": {
+      "file_size_bytes": 32878338,
+      "initializer_count": 67,
+      "initializer_bytes": 32833536,
+      "dtype_bytes": {
+        "FLOAT": 32833536
+      },
+      "dtype_counts": {
+        "FLOAT": 67
+      },
+      "subgraph_count": 1,
+      "subgraphs": [
+        {
+          "subgraph_path": "main",
+          "initializer_count": 67,
+          "initializer_bytes": 32833536,
+          "node_count": 305
+        }
+      ],
+      "within_graph_duplicates": [],
+      "large_constant_nodes_ge_1kb": []
+    }
+  },
+  "top_cross_graph_duplicates": [
+    {
+      "content_hash": "abcff7542c8ef2c61765f1c922ef2228af27ffcb7a4fe258846e220ea93112cd",
+      "nbytes_each": 79663104,
+      "wasted_bytes": 79663104,
+      "shape": [
+        51864,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "model.decoder.embed_tokens.weight",
+          "nbytes": 79663104,
+          "shape": [
+            51864,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "model.decoder.embed_tokens.weight",
+          "nbytes": 79663104,
+          "shape": [
+            51864,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "f211e90f234f96f6abfdea687c09d3696f672c0ea4c4d80db49e9f7bcb2f9914",
+      "nbytes_each": 79663104,
+      "wasted_bytes": 79663104,
+      "shape": [
+        384,
+        51864
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1139",
+          "nbytes": 79663104,
+          "shape": [
+            384,
+            51864
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1027",
+          "nbytes": 79663104,
+          "shape": [
+            384,
+            51864
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "ba3104401005ec1539d3895080b73c11fd6e34dc309c3223dadc7143e305c88c",
+      "nbytes_each": 2359296,
+      "wasted_bytes": 2359296,
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1020",
+          "nbytes": 2359296,
+          "shape": [
+            384,
+            1536
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_932",
+          "nbytes": 2359296,
+          "shape": [
+            384,
+            1536
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "a41c11f4253b4ec1061d683cefe46d39a54c5327bc28dc0c562e3e07a4743aa9",
+      "nbytes_each": 2359296,
+      "wasted_bytes": 2359296,
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1021",
+          "nbytes": 2359296,
+          "shape": [
+            1536,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_933",
+          "nbytes": 2359296,
+          "shape": [
+            1536,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "bc875e7f0a1d41a4a94bc39e383ec1cb4c87b56ebdf6fe028d514293f813d9ea",
+      "nbytes_each": 2359296,
+      "wasted_bytes": 2359296,
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1059",
+          "nbytes": 2359296,
+          "shape": [
+            384,
+            1536
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_963",
+          "nbytes": 2359296,
+          "shape": [
+            384,
+            1536
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "ca60e6ddd609e96d16bf99bff0d523fb1f78d1cc17bc7d006a99b7b7382efb01",
+      "nbytes_each": 2359296,
+      "wasted_bytes": 2359296,
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1060",
+          "nbytes": 2359296,
+          "shape": [
+            1536,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_964",
+          "nbytes": 2359296,
+          "shape": [
+            1536,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "dab3291b5bef7879d0fb05d5b31bb0369321d19e11ea970c01f93cace115ef7d",
+      "nbytes_each": 2359296,
+      "wasted_bytes": 2359296,
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1098",
+          "nbytes": 2359296,
+          "shape": [
+            384,
+            1536
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_994",
+          "nbytes": 2359296,
+          "shape": [
+            384,
+            1536
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "c9a578086fdb96640822818dc1b345f9c327d4722fc9d183433a1a70a2becb96",
+      "nbytes_each": 2359296,
+      "wasted_bytes": 2359296,
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1099",
+          "nbytes": 2359296,
+          "shape": [
+            1536,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_995",
+          "nbytes": 2359296,
+          "shape": [
+            1536,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "a7f47deaffb34a7016403e048c5c41a1506b01769f27d618ee0f22b0f5f124ee",
+      "nbytes_each": 2359296,
+      "wasted_bytes": 2359296,
+      "shape": [
+        384,
+        1536
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1137",
+          "nbytes": 2359296,
+          "shape": [
+            384,
+            1536
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1025",
+          "nbytes": 2359296,
+          "shape": [
+            384,
+            1536
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "5986e55c1bf1b0bec32628fca9774708012e0b8b9843cef184942f65b5383b4e",
+      "nbytes_each": 2359296,
+      "wasted_bytes": 2359296,
+      "shape": [
+        1536,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1138",
+          "nbytes": 2359296,
+          "shape": [
+            1536,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1026",
+          "nbytes": 2359296,
+          "shape": [
+            1536,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "14d5c3206f5a2b30e9fd43e8a64f1ee1400eed737909d236c8445220d17fbcef",
+      "nbytes_each": 688128,
+      "wasted_bytes": 688128,
+      "shape": [
+        448,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "model.decoder.embed_positions.weight",
+          "nbytes": 688128,
+          "shape": [
+            448,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "model.decoder.embed_positions.weight",
+          "nbytes": 688128,
+          "shape": [
+            448,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "763d4221e21e03338631d820b00b58510dd84c2b9c3f84a586faf6e6da0547ce",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_983",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_903",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "5689b882ccb4c4e94f017056ea43641818074bb3b1767be967dda603867675b1",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_986",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_906",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "aa1ecf9c686724145bed0f56acc079c2366b86028211636f7bb464042d7af87f",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_993",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_913",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "683559fa1786f9ea7066333f043af712906122ccc9fe5d05dd913bed57143a3d",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1002",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_922",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "90abd5d7f73535139bae0accd986e4fd4d168a52849e3cd62ceb3b7e94cd9422",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1003",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_923",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "0a2cfb331eb3ba97c4322756487d6cdf49914d15c10f57bc93e28ddf96b0849f",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1019",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_931",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "347b0efccb08dd97adc0af733d1d9018981479f0a052dfc1a2edf4675f41e82b",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1022",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_934",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "c662544007dc4faa4fe1b79bb45a5a7020becb8b059263641d2ff406db56e546",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1025",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_937",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "a510b5cf7d429dbfc9c82016eee66f3f644f5e92e505dc329c92af9cb478eeae",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1032",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_944",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "fb0b9f00e8a2c853956568f4e1528e53fc0abb102d87a096c8bce04ce7584f88",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1041",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_953",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "1efe764ba46343cf278fa44df24c49c2689e837547d7a07f757a2038d7694483",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1042",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_954",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "72728cab674779f78436a379bd1ca2fa079ba305d874afdfd4c5dce3327c6598",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1058",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_962",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "69eb3ae401b64f9b0b63de80ce9e905c10619962e84157eb9836e6b7a4c86840",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1061",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_965",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    },
+    {
+      "content_hash": "a4ae250eb841018cd21a7ffb111cb2bd44019ab9246ac709d88ec95a9ec68ba4",
+      "nbytes_each": 589824,
+      "wasted_bytes": 589824,
+      "shape": [
+        384,
+        384
+      ],
+      "dtype": "FLOAT",
+      "occurrences": [
+        {
+          "file": "decoder_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_1064",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        },
+        {
+          "file": "decoder_with_past_model.onnx",
+          "subgraph": "main",
+          "name": "onnx::MatMul_968",
+          "nbytes": 589824,
+          "shape": [
+            384,
+            384
+          ],
+          "dtype": "FLOAT"
+        }
+      ]
+    }
+  ],
+  "tied_or_transposed_weights": [
+    {
+      "nbytes": 79663104,
+      "original": {
+        "file": "decoder_model.onnx",
+        "name": "model.decoder.embed_tokens.weight",
+        "shape": [
+          51864,
+          384
+        ]
+      },
+      "transposed": {
+        "file": "decoder_model.onnx",
+        "name": "onnx::MatMul_1139",
+        "shape": [
+          384,
+          51864
+        ]
+      }
+    },
+    {
+      "nbytes": 79663104,
+      "original": {
+        "file": "decoder_model.onnx",
+        "name": "onnx::MatMul_1139",
+        "shape": [
+          384,
+          51864
+        ]
+      },
+      "transposed": {
+        "file": "decoder_model.onnx",
+        "name": "model.decoder.embed_tokens.weight",
+        "shape": [
+          51864,
+          384
+        ]
+      }
+    }
+  ]
+}
