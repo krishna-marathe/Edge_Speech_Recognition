@@ -1,0 +1,39 @@
+static_quantization:
+  source_onnx_dir: "models/whisper-tiny-en-onnx-fp32"
+  reference_pt_dir: "models/whisper-tiny-en-fp32"
+  calibration_cache_dir: "data/calibration_cache"
+  output_root: "results/phase4"
+  models_root: "models"
+  seed: 42
+  cpu_threads: 4
+
+  # Calibration record generation policy
+  max_cached_steps_per_utterance: 4
+  max_new_tokens: 224
+
+  # ONNX pre-processing before quantize_static
+  pre_process:
+    enabled: true
+    skip_optimization: false
+    skip_onnx_shape: false
+    skip_symbolic_shape: false
+
+  # Base QDQ static quantization settings
+  quant_format: "QDQ"
+  weight_type: "QInt8"
+  activation_type: "QInt8"
+  per_channel: true
+  reduce_range: false
+  op_types_matmul_only:
+    - "MatMul"
+    - "Gemm"
+  op_types_with_conv:
+    - "MatMul"
+    - "Gemm"
+    - "Conv"
+
+  # Experiments
+  pilot_samples: 10
+  sample_counts: [50, 100, 200, 500]
+  method_comparison_samples: 100
+  percentile_value: 99.99

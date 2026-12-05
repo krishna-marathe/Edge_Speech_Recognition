@@ -1,0 +1,7 @@
+label,tag,calibration_method,calibration_utterances,decoder_with_past_records,include_conv,quantization_time_s,total_artifact_mb,compression_vs_compact_fp32,wer_percent,wer_delta_vs_fp32_pp,substitutions,deletions,insertions,perf_inf_rtf,perf_e2e_rtf,perf_inf_median_s,perf_inf_p95_s,speedup_vs_compact_fp32,load_time_s,rss_sampled_peak_mb
+ONNX FP32 Compact,fp32_compact,None,0,0,False,0.0,156.83,1.0,6.1682,0.0,102,7,23,0.150951,0.15358,1.2122,2.4668,1.0,1.9784,1513.56
+DynINT8 Per-Channel,dyn_perchannel,Dynamic,0,0,False,0.0,127.74,1.228,6.215,0.0468,100,10,23,0.092081,0.094227,0.7658,1.4771,1.583,1.6924,1074.93
+Static MinMax-50,minmax_50,MinMax,50,200,False,198.297,127.79,1.227,150.7477,144.5795,462,378,2386,0.068149,0.069391,0.6615,0.8349,1.833,1.282,1149.28
+Static MinMax-100,minmax_100,MinMax,100,400,False,280.496,127.79,1.227,124.3925,118.2243,470,402,1790,0.068736,0.070383,0.569,0.8269,2.13,1.0469,1146.93
+Static MinMax-200,minmax_200,MinMax,200,800,False,1071.005,127.79,1.227,107.243,101.0748,412,473,1410,0.069902,0.071383,0.6841,0.8257,1.772,1.4383,1148.24
+Static MinMax-100+Conv,minmax_100_conv,MinMax,100,400,True,274.478,126.2,1.243,123.5981,117.4299,503,341,1801,0.145412,0.147035,0.6873,4.2616,1.764,1.1231,1150.05

@@ -1,0 +1,50 @@
+{
+  "timestamp_utc": "2026-12-04T19:18:35.416614+00:00",
+  "source": "openslr/librispeech_asr (config=clean, split=train.100, HF streaming)",
+  "seed": 42,
+  "max_per_speaker": 8,
+  "skipped_stats": {
+    "duplicate_or_dev_overlap": 0,
+    "speaker_cap": 4419,
+    "duration_or_empty": 0
+  },
+  "disjoint_from_dev_clean": true,
+  "manifests": {
+    "calibration-50": {
+      "path": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\data\\manifests\\calibration-50.csv",
+      "sha256": "88dfc8dedad64833d86016907adc9f58cdb4ed5fbe399daf81368d64acd50d34",
+      "sample_count": 50,
+      "unique_speakers": 18,
+      "total_duration_s": 642.1,
+      "min_duration_s": 2.315,
+      "max_duration_s": 16.58
+    },
+    "calibration-100": {
+      "path": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\data\\manifests\\calibration-100.csv",
+      "sha256": "8d0e00d20c2f52e5e93310ac7cd092490f7c4c60bdb1a5a14e99223d7bd3cc5d",
+      "sample_count": 100,
+      "unique_speakers": 19,
+      "total_duration_s": 1299.525,
+      "min_duration_s": 2.315,
+      "max_duration_s": 16.58
+    },
+    "calibration-200": {
+      "path": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\data\\manifests\\calibration-200.csv",
+      "sha256": "8b8ae4dbef0cab21e3741c2d70b9973e69e723975e35301b4e6741e90b6681cb",
+      "sample_count": 200,
+      "unique_speakers": 26,
+      "total_duration_s": 2624.6,
+      "min_duration_s": 2.315,
+      "max_duration_s": 16.58
+    },
+    "calibration-500": {
+      "path": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\data\\manifests\\calibration-500.csv",
+      "sha256": "41a2eb0b0a342ca7ad8bce7fdc4b43c963a61f96b4e6ab3864a22fcca2b60637",
+      "sample_count": 500,
+      "unique_speakers": 63,
+      "total_duration_s": 6356.7,
+      "min_duration_s": 1.99,
+      "max_duration_s": 17.155
+    }
+  }
+}

@@ -25,7 +25,7 @@ All baselines and quantized variants must use identical:
 - Use `jiwer` (`4.0.0`) with an identical text normalization pipeline applied to **both** reference transcripts and model hypotheses:
   - Lowercasing, punctuation removal, whitespace collapsing, and standardized English number/contraction normalization (e.g., Whisper English text normalizer or documented `jiwer` transform).
 - **Whisper English Normalizer Note**: `EnglishTextNormalizer` converts English number words to digits (e.g., `"twenty-one"` -> `"21"`), and `normalizer.json` from `models/whisper-tiny-en-fp32/` is loaded consistently for both references and predictions.
-- **ORT Session Threading Standard**: Starting in Phase 3, all ONNX Runtime CPU benchmarks pin `intra_op_num_threads=4`, `inter_op_num_threads=1`, `ORT_SEQUENTIAL`, `ORT_ENABLE_ALL`, and `session.intra_op.allow_spinning=0` to prevent idle session thread-pool spinning across Whisper's separate encoder/decoder sessions.
+- **Phase 4 Calibration Provenance**: Calibration uses `data/manifests/calibration-{50,100,200,500}.csv` from `LibriSpeech train-clean-100` (`seed=42`), strictly disjoint from `dev-clean` and `test-*`, streamed via `WhisperStreamingCalibrationReader` without modifying dev/test splits.
   - Absolute WER delta (`WER_quantized - WER_fp32` in percentage points)
   - Relative WER change (%)
 

@@ -11,7 +11,7 @@ Last Updated: 2026-12-04
 | **Phase 1** | Reproducible FP32 baseline & dataset prep | **Dev Complete** | Pipeline, tests, `dev-clean` manifests, 5-sample CPU/CUDA & 100-sample CUDA verified; full `test-*` & Android FP32 baselines pending |
 | **Phase 2** | ONNX export, encoder/decoder validation & early Android check | **PC Complete** | Exported IR 8/Opset 18 graphs, 0.0000 pp WER diff on 100-sample CPU, mobile CPU EP recommended; real phone execution pending |
 | **Phase 3** | FP16 conversion & dynamic INT8 quantization | **PC Complete** | Compact FP32 (`156.83 MB`, `6.17%`), FP16-storage (`217.93 MB`, `6.17%`), DynINT8 per-channel (`127.74 MB`, `6.21%`, `0.0921` RTF) |
-| **Phase 4** | Static INT8 quantization with calibration data | **Pending** | Depends on Phase 1 & 2 |
+| **Phase 4** | Static INT8 quantization with calibration data | **PC Complete** | Disjoint `train-clean-100` manifests (`50/100/200/500`); `MinMax` `50/100/200` + `Conv` evaluated (`0.0687` RTF, `107%–151%` WER due to static attention/GELU clipping); `Percentile` incompatible with variable-length KV-cache |
 | **Phase 5** | Secondary mobile runtime conversion & validation | **Pending** | Likely requires isolated env for LiteRT/ExecuTorch |
 | **Phase 6** | Layer sensitivity analysis & selective-precision quantization | **Pending** | Depends on Phase 3 & 4 |
 | **Phase 7** | Android deployment & on-device benchmarking | **Pending** | Blocked on physical Android device selection/provisioning |
@@ -63,10 +63,18 @@ Last Updated: 2026-12-04
 - [x] Dynamic INT8 (`quant/dynamic_int8.py`): quantized separate graphs then merged (`per-channel`: `127.74 MB`, `6.21%` WER / `+0.05 pp`, `inf_RTF=0.0921`, `inf_median=0.7658 s`).
 - [x] Charts and comparison reports generated in `results/phase3/`. All 19 unit tests + 6 integration tests passing.
 
-## Pending Work (Next: Phase 4)
+## Completed Phase 4 Work (PC)
 
-- [ ] Phase 4: Static INT8 quantization using disjoint `LibriSpeech train-clean-100` calibration data.
-- [ ] Phase 6: Compress FP32 `embed_tokens.weight` (`79.66 MB`) + selective-precision to reach `<= 60 MB` target.
+- [x] `scripts/prepare_calibration.py`: prepared disjoint nested `train-clean-100` manifests (`50`, `100`, `200`, `500` utterances, `seed=42`).
+- [x] `quant/calibration_reader.py` & `quant/static_int8.py`: zero-disk streaming calibration + QDQ quantization + `merge_decoders`.
+- [x] Identified `QInt8` symmetric activation collapse (`247.33%` WER) -> `QUInt8` asymmetric fix (`sample.wav` restored).
+- [x] Identified ORT `HistogramCalibrator` (`Percentile`/`Entropy`) incompatibility with variable-length KV-cache tensors (`inhomogeneous shape` + `bad allocation`).
+- [x] Benchmarked `MinMax` `50` (`150.75%` WER, `0.0681` RTF), `100` (`124.39%` WER, `0.0687` RTF), `200` (`107.24%` WER, `0.0699` RTF), and `100+Conv` (`123.60%` WER, `0.1454` RTF).
+
+## Pending Work (Next: Phase 5 & Phase 6)
+
+- [ ] Phase 5: Secondary mobile runtime (LiteRT/TFLite, fallback ExecuTorch) in an isolated environment.
+- [ ] Phase 6: Layer sensitivity analysis + selective-precision + `embed_tokens.weight` (`79.66 MB`) compression to meet `<= 60 MB` and `<= 1.0 pp` WER targets.
 
 ## Known Risks & Blockers
 

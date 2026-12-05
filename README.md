@@ -42,7 +42,10 @@ The core research goal is to identify the quantization scheme and mobile runtime
   - **ONNX FP32 Compact**: `156.83 MB` (`-63.50%` vs unmerged `429.64 MB`), `6.17%` WER, `inf_RTF=0.1510` (`inf_median=1.2122 s`).
   - **ONNX FP16-Storage**: `217.93 MB` (unmerged; CPU FP16-storage/FP32-compute), `6.17%` WER, `inf_RTF=0.1106` (`inf_median=1.0340 s`).
   - **ONNX Dynamic INT8 Per-Tensor**: `127.34 MB`, `6.50%` WER (`+0.33 pp`), `inf_RTF=0.1039` (`inf_median=0.8720 s`).
-  - **ONNX Dynamic INT8 Per-Channel**: `127.74 MB`, `6.21%` WER (`+0.05 pp`), `inf_RTF=0.0921` (`inf_median=0.7658 s`, `1.58x` speedup vs Compact FP32).
+- **Phase 4 Verified Results (`dev-clean-100`, 4 CPU threads, `allow_spinning=False`)**:
+  - Disjoint `train-clean-100` calibration manifests (`50`, `100`, `200`, `500` utterances) prepared via streaming.
+  - Static `MinMax` (`QUInt8` asymmetric activations) achieved **`0.5690 s` median latency** (`0.0687` RTF at `100` samples, `127.79 MB`), faster than Dynamic INT8 (`0.7658 s`), but degraded WER to `107.24%–150.75%` due to static activation clipping on Transformer attention/GELU outliers.
+  - **Best Quantized Model So Far**: **Dynamic INT8 Per-Channel** (`127.74 MB`, `6.2150%` WER, `0.0921` RTF).
 
 ## Proposed Device Targets (Provisional)
 
@@ -113,4 +116,6 @@ ondevice_asr/
 - [Graph Optimization & Speed Diagnosis](docs/GRAPH_OPTIMIZATION.md)
 - [FP16 Conversion](docs/FP16_CONVERSION.md)
 - [Dynamic INT8 Quantization](docs/DYNAMIC_QUANTIZATION.md)
+- [Calibration Pipeline](docs/CALIBRATION.md)
+- [Static INT8 Quantization](docs/STATIC_QUANTIZATION.md)
 - [Agent & Engineering Rules](AGENTS.md)
