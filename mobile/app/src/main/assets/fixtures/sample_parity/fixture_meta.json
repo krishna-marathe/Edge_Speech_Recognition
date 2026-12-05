@@ -1,0 +1,405 @@
+{
+  "timestamp_utc": "2026-12-05T02:26:41.757902+00:00",
+  "tag": "fp32_compact",
+  "model_dir": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-onnx-fp32-compact",
+  "audio_path": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\data\\sample.wav",
+  "audio_duration_s": 4.872,
+  "pcm_sample_count": 77952,
+  "input_features_shape": [
+    1,
+    80,
+    3000
+  ],
+  "input_features_min": -0.6497244834899902,
+  "input_features_max": 1.3502755165100098,
+  "encoder_hidden_shape": [
+    1,
+    1500,
+    384
+  ],
+  "encoder_hidden_l2": 833.9885864257812,
+  "decoder_step0_logits_shape": [
+    1,
+    2,
+    51864
+  ],
+  "decoder_step0_top1_token": 35941,
+  "initial_decoder_ids": [
+    50257,
+    50362
+  ],
+  "expected_token_ids": [
+    35941,
+    4430,
+    318,
+    25449,
+    262,
+    2003,
+    286,
+    5175,
+    14492,
+    13
+  ],
+  "expected_transcription": "Artificial intelligence is transforming the future of mobile computing.",
+  "mel_filters_shape": [
+    201,
+    80
+  ],
+  "decoder_inputs": [
+    {
+      "name": "input_ids",
+      "shape": [
+        "batch_size",
+        "decoder_sequence_length"
+      ],
+      "type": "tensor(int64)"
+    },
+    {
+      "name": "encoder_hidden_states",
+      "shape": [
+        "batch_size",
+        "encoder_sequence_length",
+        "384"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.0.decoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.0.decoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.0.encoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.0.encoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.1.decoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.1.decoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.1.encoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.1.encoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.2.decoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.2.decoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.2.encoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.2.encoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.3.decoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.3.decoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.3.encoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "past_key_values.3.encoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "use_cache_branch",
+      "shape": [
+        "1"
+      ],
+      "type": "tensor(bool)"
+    }
+  ],
+  "decoder_outputs": [
+    {
+      "name": "logits",
+      "shape": [
+        "batch_size",
+        "decoder_sequence_length",
+        "51864"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.0.decoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length + decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.0.decoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length + decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.0.encoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.0.encoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.1.decoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length + decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.1.decoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length + decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.1.encoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.1.encoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.2.decoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length + decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.2.decoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length + decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.2.encoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.2.encoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.3.decoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length + decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.3.decoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "past_decoder_sequence_length + decoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.3.encoder.key",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    },
+    {
+      "name": "present.3.encoder.value",
+      "shape": [
+        "batch_size",
+        "6",
+        "encoder_sequence_length",
+        "64"
+      ],
+      "type": "tensor(float)"
+    }
+  ]
+}

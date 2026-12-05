@@ -28,14 +28,18 @@ The core research goal is to identify the quantization scheme and mobile runtime
   - Final Evaluation: `LibriSpeech test-clean` and `test-other`
   - Robustness: Controlled noisy speech and licensed accented speech
 
-## Current Verified Progress (Phases 0–4 & Phase 6 PC Complete)
+## Current Verified Progress (Phases 0–4, Phase 6 & Phase 7B App Complete)
 
 - **Environment**: Windows (PowerShell), Python 3.11.0 (`.venv`), NVIDIA RTX 2050 (4 GB VRAM, Driver 610.91 / CUDA 13.3 in `results/hardware_info.txt`), PyTorch `2.11.0+cu128`, Transformers `4.57.6`, Optimum `2.1.0`, Optimum ONNX `0.1.0`, ONNX `1.23.2`, ONNX Runtime `1.32.0`, Datasets `4.4.1`, NumPy `2.2.6`.
+- **Target Android Hardware**: Samsung Galaxy A15 5G (`SM-A156E`, MediaTek MT6835 / Dimensity 6100+, Android 16, `arm64-v8a`, 8 GB RAM, 128 GB storage).
 - **Phase 6 Verified Results (`dev-clean-100`, 4 CPU threads, `allow_spinning=False`)**:
   - **Root Cause of Static INT8 Collapse**: `100%` of the static WER collapse (`124.39%`–`256.44%`) came from the Static INT8 Encoder (`70.5%` rel L2 error, driven by encoder `FFN` and `layer_3`); Static INT8 Decoder alone preserved `7.40%`–`7.67%` screening WER.
   - **Selective Static (`StatEnc No-FFN + StatDec`)**: **`5.61%` WER** (`-0.56 pp` vs FP32), `0.0828` RTF, `0.7199 s` median.
   - **Best Android Candidate (`DynINT8 + EmbedINT8`)**: **`68.21 MB`** (`-56.5%` vs Compact FP32 `156.83 MB`), **`6.31%` WER (`+0.14 pp`)**, **`0.0682` RTF (`0.5577 s` median, `2.17x` speedup)**.
   - **Smallest Sub-60 MB Candidate (`DynINT8 + EmbedINT4`)**: `58.25 MB` (`22.06%` WER — exceeds `+1.0 pp` threshold).
+- **Phase 7A / 7B (`EdgeASR` Native Kotlin App)**:
+  - Phase 7A physical SM-A156E smoke test verified exact offline transcription (`"Artificial intelligence is transforming the future of mobile computing."`) on `sample.wav` (`4.872 s`): Compact FP32 `1095 ms` inf (`0.2248` RTF), Optimized INT8 `716 ms` inf (`0.1470` RTF).
+  - Phase 7B full 4-tab Material 3 app built (`app-debug.apk`), adding live mic recording, SAF WAV import, 9-model support (`merged` + `separate`), `dev_clean_15` corpus WER, native parity check, 20 ms PSS/RSS memory sampling, `BatteryManager` energy profiling, and JSON/CSV export. Formal repeated Phase 7B physical device benchmark execution is pending USB connection.
 
 ## Proposed Device Targets (Provisional)
 
@@ -114,4 +118,7 @@ ondevice_asr/
 - [Android Setup & Build](docs/ANDROID_SETUP.md)
 - [Android Implementation](docs/ANDROID_IMPLEMENTATION.md)
 - [Android Smoke Test](docs/ANDROID_SMOKE_TEST.md)
+- [Mobile Benchmarking Guide](docs/MOBILE_BENCHMARKING.md)
+- [Mobile Energy & Battery Profiling](docs/MOBILE_ENERGY_MEASUREMENT.md)
+- [EdgeASR Mobile User Guide](docs/MOBILE_USER_GUIDE.md)
 - [Agent & Engineering Rules](AGENTS.md)

@@ -25,7 +25,7 @@ All baselines and quantized variants must use identical:
 - Use `jiwer` (`4.0.0`) with an identical text normalization pipeline applied to **both** reference transcripts and model hypotheses:
   - Lowercasing, punctuation removal, whitespace collapsing, and standardized English number/contraction normalization (e.g., Whisper English text normalizer or documented `jiwer` transform).
 - **Whisper English Normalizer Note**: `EnglishTextNormalizer` converts English number words to digits (e.g., `"twenty-one"` -> `"21"`), and `normalizer.json` from `models/whisper-tiny-en-fp32/` is loaded consistently for both references and predictions.
-- **Generation Diagnostics**: Starting in Phase 6, all accuracy summaries also report `mean_generated_tokens`, `ms_per_generated_token`, `max_token_limit_hits`, and `repetition_failure_count` so premature termination or repetition loops cannot distort latency comparisons.
+- **Generation Diagnostics**: Starting in Phase 6, all accuracy summaries also report `mean_generated_tokens`, `ms_per_generated_token`, `max_token_limit_hits`, and `repetition_failure_count` so premature termination or repetition loops cannot distort latency comparisons. In Phase 7B (`EdgeASR` Android), token counts are reported separately as `promptTokens` (2), `generatedContentTokens`, `eosTokens` (1), and `totalSequenceTokens` so Android counts align 1:1 with Python `generate()`.
   - Absolute WER delta (`WER_quantized - WER_fp32` in percentage points)
   - Relative WER change (%)
 

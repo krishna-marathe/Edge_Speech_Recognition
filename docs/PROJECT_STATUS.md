@@ -1,6 +1,6 @@
 # Project Status Tracker
 
-Last Updated: 2026-12-04
+Last Updated: 2026-12-05
 
 ## Summary
 
@@ -14,7 +14,8 @@ Last Updated: 2026-12-04
 | **Phase 4** | Static INT8 quantization with calibration data | **PC Complete** | Disjoint `train-clean-100` manifests (`50/100/200/500`); `MinMax` `50/100/200` + `Conv` evaluated (`0.0687` RTF, `107%–151%` WER due to static attention/GELU clipping); `Percentile` incompatible with variable-length KV-cache |
 | **Phase 5** | Secondary mobile runtime conversion & validation | **Pending (Next)** | Intentionally reordered after Phase 6; requires isolated env for LiteRT/ExecuTorch |
 | **Phase 6** | Layer sensitivity, selective-precision & embedding compression | **PC Complete** | Static failure isolated to Encoder FFN/layer3; `Sel StatEnc(NoFFN)` `5.61%` WER; `DynINT8+EmbedINT8` **`68.21 MB`, `6.31%` WER, `0.0682` RTF** |
-| **Phase 7A** | Native Android app (`EdgeASR`) & APK build | **Android Impl Complete / Phone Pending** | `mobile/` Kotlin app built (`app-debug.apk` `330.91 MB`, ORT `1.32.0` JNI + `dyn_int8_embed_int8` + `fp32_compact`); physical phone execution pending |
+| **Phase 7A** | Native Android app (`EdgeASR`) & first physical inference | **Completed (Preliminary)** | Physical SM-A156E (`Android 16`, `arm64-v8a`) offline inference verified on `sample.wav` (FP32 `1095 ms`, INT8 `716 ms`); provenance in `results/mobile/smoke_tests/phase7a_sm_a156e_preliminary.json` |
+| **Phase 7B** | Full 4-tab `EdgeASR` app & mobile benchmark suite | **App Built / Device Run Pending** | 4-tab Material 3 UI, mic + SAF WAV, 9 models, `dev_clean_15` WER, parity check, 20 ms PSS/RSS & `BatteryManager` profilers, JSON/CSV export; APK built (`338,996,911` bytes); formal SM-A156E benchmark pending USB connection |
 | **Phase 8** | Robustness, thread-count experiments, runtime comparison | **Pending** | Depends on Phase 6 & 7 |
 | **Phase 9** | Research report, documentation & demonstration | **Pending** | Final phase |
 

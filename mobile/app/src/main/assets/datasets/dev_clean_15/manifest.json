@@ -1,0 +1,111 @@
+{
+  "dataset_id": "dev_clean_15",
+  "sample_count": 15,
+  "samples": [
+    {
+      "sample_id": "2086-149220-0023",
+      "audio_file": "2086-149220-0023.wav",
+      "duration_s": 7.365,
+      "split": "dev-clean",
+      "reference_text": "MOST OF MY LIKENESSES DO LOOK UNAMIABLE BUT THE VERY SUFFICIENT REASON I FANCY IS BECAUSE THE ORIGINALS ARE SO"
+    },
+    {
+      "sample_id": "174-168635-0007",
+      "audio_file": "174-168635-0007.wav",
+      "duration_s": 10.21,
+      "split": "dev-clean",
+      "reference_text": "THE MAN NO LONGER PRODUCED ON HER THE EFFECT OF BEING OLD OR POOR SHE THOUGHT JEAN VALJEAN HANDSOME JUST AS SHE THOUGHT THE HOVEL PRETTY"
+    },
+    {
+      "sample_id": "2277-149897-0030",
+      "audio_file": "2277-149897-0030.wav",
+      "duration_s": 2.55,
+      "split": "dev-clean",
+      "reference_text": "HE DID NOT GO WITHIN A BLOCK OF THE HOUSE"
+    },
+    {
+      "sample_id": "7976-105575-0019",
+      "audio_file": "7976-105575-0019.wav",
+      "duration_s": 5.225,
+      "split": "dev-clean",
+      "reference_text": "MY FRIEND WITH MANY OTHERS WAS BEING CARRIED OUT TO DIE ELSEWHERE"
+    },
+    {
+      "sample_id": "5536-43363-0009",
+      "audio_file": "5536-43363-0009.wav",
+      "duration_s": 20.88,
+      "split": "dev-clean",
+      "reference_text": "IT IS WELL KNOWN THAT THE AMERICAN INDIAN HAD SOMEHOW DEVELOPED OCCULT POWER AND ALTHOUGH IN THE LATTER DAYS THERE HAVE BEEN MANY IMPOSTORS AND ALLOWING FOR THE VANITY AND WEAKNESS OF HUMAN NATURE IT IS FAIR TO ASSUME THAT THERE MUST HAVE BEEN SOME EVEN IN THE OLD DAYS YET THERE ARE WELL ATTESTED INSTANCES OF REMARKABLE PROPHECIES AND OTHER MYSTIC PRACTICE"
+    },
+    {
+      "sample_id": "3170-137482-0023",
+      "audio_file": "3170-137482-0023.wav",
+      "duration_s": 12.29,
+      "split": "dev-clean",
+      "reference_text": "TAKING EVERYTHING UPON MYSELF I ORDERED A SERVANT TO HURRY OUT FOR A PHYSICIAN WHO CAME IN A SHORT TIME AND ORDERED THE PATIENT TO BE BLED AGAIN THUS APPROVING THE FIRST BLEEDING PRESCRIBED BY ME"
+    },
+    {
+      "sample_id": "5694-64038-0020",
+      "audio_file": "5694-64038-0020.wav",
+      "duration_s": 4.84,
+      "split": "dev-clean",
+      "reference_text": "BUT AFTER AWHILE JIM SAYS GENTLEMEN AY GANNY THE LAW"
+    },
+    {
+      "sample_id": "652-130726-0022",
+      "audio_file": "652-130726-0022.wav",
+      "duration_s": 12.365,
+      "split": "dev-clean",
+      "reference_text": "BUT IF YOU REALLY LOVE GOOD MUSIC MUSIC THAT HAS MELODY AND RHYTHM AND SOOTHING CADENCES GO TO THE HEIDELBERG INN AND LISTEN TO THE CONCERT WHICH IS A FEATURE OF THE PLACE EVERY EVENING"
+    },
+    {
+      "sample_id": "2902-9006-0009",
+      "audio_file": "2902-9006-0009.wav",
+      "duration_s": 11.97,
+      "split": "dev-clean",
+      "reference_text": "BUT THE HEALTH OF A CHURCH DEPENDS NOT MERELY ON THE CREED WHICH IT PROFESSES NOT EVEN ON THE WISDOM AND HOLINESS OF A FEW GREAT ECCLESIASTICS BUT ON THE FAITH AND VIRTUE OF ITS INDIVIDUAL MEMBERS"
+    },
+    {
+      "sample_id": "6241-61943-0026",
+      "audio_file": "6241-61943-0026.wav",
+      "duration_s": 9.105,
+      "split": "dev-clean",
+      "reference_text": "I SAW BUT FEW INHABITANTS DURING MY EXCURSION BUT I MET A CROWD ON THE BEACH DRYING SALTING AND LOADING CODFISH THE PRINCIPAL ARTICLE OF EXPORTATION"
+    },
+    {
+      "sample_id": "5338-24640-0001",
+      "audio_file": "5338-24640-0001.wav",
+      "duration_s": 11.26,
+      "split": "dev-clean",
+      "reference_text": "MISTER MORTON REPLIED THAT FAR FROM MAKING ANY CLAIM UPON HIS GOOD OPINION HIS ONLY WISH AND THE SOLE PURPOSE OF HIS VISIT WAS TO FIND OUT THE MEANS OF DESERVING IT"
+    },
+    {
+      "sample_id": "777-126732-0033",
+      "audio_file": "777-126732-0033.wav",
+      "duration_s": 3.655,
+      "split": "dev-clean",
+      "reference_text": "COMRADE OSSIPON'S FACE TWITCHED WITH EXASPERATION"
+    },
+    {
+      "sample_id": "3000-15664-0017",
+      "audio_file": "3000-15664-0017.wav",
+      "duration_s": 14.085,
+      "split": "dev-clean",
+      "reference_text": "IT IS THREE OR FOUR MILES LONG AND TERMINATES AT AN ELEVATION OF ABOUT NINE THOUSAND FIVE HUNDRED FEET ABOVE SEA LEVEL IN MORAINE SPRINKLED ICE CLIFFS SIXTY FEET HIGH"
+    },
+    {
+      "sample_id": "2803-154320-0010",
+      "audio_file": "2803-154320-0010.wav",
+      "duration_s": 4.01,
+      "split": "dev-clean",
+      "reference_text": "WE WOULD FIGHT TO THE DEATH OF COURSE BUT AFTER THAT"
+    },
+    {
+      "sample_id": "5338-284437-0027",
+      "audio_file": "5338-284437-0027.wav",
+      "duration_s": 3.97,
+      "split": "dev-clean",
+      "reference_text": "A MISFORTUNE OF BIRTH PLACED ME HERE AND I CANNOT ESCAPE MY FATE"
+    }
+  ]
+}

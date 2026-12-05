@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_transcribe"
+        android:icon="@android:drawable/ic_btn_speak_now"
+        android:title="Transcribe" />
+    <item
+        android:id="@+id/nav_benchmark"
+        android:icon="@android:drawable/ic_menu_recent_history"
+        android:title="Benchmark" />
+    <item
+        android:id="@+id/nav_compare"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="Compare" />
+    <item
+        android:id="@+id/nav_about"
+        android:icon="@android:drawable/ic_menu_info_details"
+        android:title="About" />
+</menu>

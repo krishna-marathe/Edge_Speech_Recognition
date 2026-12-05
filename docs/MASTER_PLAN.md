@@ -95,15 +95,15 @@ This roadmap covers Phases 0–9 for optimizing `openai/whisper-tiny.en` via qua
 
 ---
 
-## Phase 7: Android Deployment & On-Device Benchmarking
+## Phase 7: Android Deployment & On-Device Benchmarking — *(7A Preliminary Verified; 7B App Built)*
 
 - **Objectives**:
-  - Build a clean, fully offline Kotlin + Android Studio app (`mobile/`) integrating ONNX Runtime Mobile (and secondary runtime if viable).
-  - Implement on-device 16 kHz audio capture / WAV fixture loading, mel-spectrogram preprocessing, autoregressive decoding, and timing/memory instrumentation.
-  - Benchmark on a **physical Android device**: model load time, inference-only latency, end-to-end latency, RTF, peak RSS/PSS RAM, and battery/energy consumption.
+  - Build a clean, fully offline Kotlin + Android Studio app (`mobile/`, `EdgeASR`) integrating ONNX Runtime Mobile `1.32.0` (and secondary runtime if viable).
+  - Implement on-device 16 kHz audio capture / SAF WAV import / `dev_clean_15` dataset loading, mel-spectrogram preprocessing, autoregressive decoding (`merged` and `separate` layouts), native parity check, and timing/memory/energy instrumentation.
+  - Benchmark on a **physical Android device** (`SM-A156E`): cold model load time, inference-only latency, end-to-end latency, RTF, 20 ms sampled PSS/RSS RAM, `dev_clean_15` WER, and `BatteryManager` energy consumption.
 - **Acceptance Criteria**:
-  - Offline ASR runs end-to-end on physical Android hardware.
-  - Physical device measurements collected for FP32/FP16/INT8/selective-precision candidates.
+  - Offline ASR runs end-to-end on physical Android hardware (Phase 7A verified on `SM-A156E`).
+  - Formal repeated Phase 7B physical device measurements collected for FP32/FP16/INT8/selective-precision candidates.
 
 ---
 

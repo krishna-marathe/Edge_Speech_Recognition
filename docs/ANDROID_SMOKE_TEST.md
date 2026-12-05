@@ -29,9 +29,17 @@ $adb = "C:\Users\marat\AppData\Local\Android\Sdk\platform-tools\adb.exe"
 3. Launch **EdgeASR**, select `Dynamic INT8 + INT8 Embeddings`, and tap **Run Bundled Test Audio (sample.wav)**.
 4. Repeat with **Compact FP32 ONNX (Reference)**.
 
-## 4. Capturing Logs & Memory Metrics
+## 4. Capturing Logs, Memory & Benchmark Results
 
 ```powershell
 & $adb logcat -d -s EdgeASR
 & $adb shell dumpsys meminfo com.edgeasr.app
+& $adb pull /sdcard/Android/data/com.edgeasr.app/files/results results/mobile/
+```
+
+## 5. Pushing External Model Variants (Phase 7B)
+
+```powershell
+& $adb shell mkdir -p /sdcard/Android/data/com.edgeasr.app/files/models
+& $adb push data/android_staged_models/<model_id> /sdcard/Android/data/com.edgeasr.app/files/models/
 ```

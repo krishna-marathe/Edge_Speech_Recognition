@@ -1,0 +1,58 @@
+{
+  "provenance": "User-provided screenshots and ADB logs from Phase 7A first physical device smoke test (not formal repeated benchmark results).",
+  "date": "2026-12-05",
+  "device": {
+    "marketing_name": "Samsung Galaxy A15 5G",
+    "model": "SM-A156E",
+    "soc": "MediaTek MT6835 (Dimensity 6100+)",
+    "android_version": "16",
+    "abi": "arm64-v8a",
+    "ram_gb": 8,
+    "storage_gb": 128,
+    "package": "com.edgeasr.app",
+    "runtime": "com.microsoft.onnxruntime:onnxruntime-android:1.32.0"
+  },
+  "audio_fixture": {
+    "path": "assets/audio/sample.wav",
+    "duration_s": 4.872,
+    "expected_transcription": "Artificial intelligence is transforming the future of mobile computing."
+  },
+  "preliminary_runs": [
+    {
+      "model_id": "fp32_compact",
+      "mobile_assets_mb": 152.97,
+      "transcription": "Artificial intelligence is transforming the future of mobile computing.",
+      "encoder_latency_ms": 766,
+      "decoder_latency_ms": 328,
+      "inference_latency_ms": 1095,
+      "end_to_end_latency_ms": 1588,
+      "inference_rtf": 0.2248,
+      "pss_snapshot_kib": 683044,
+      "native_heap_reported_mb": 664.6
+    },
+    {
+      "model_id": "dyn_int8_embed_int8",
+      "mobile_assets_mb": 64.35,
+      "transcription": "Artificial intelligence is transforming the future of mobile computing.",
+      "encoder_latency_ms": 523,
+      "decoder_latency_ms": 193,
+      "inference_latency_ms": 716,
+      "end_to_end_latency_ms": 1269,
+      "inference_rtf": 0.1470,
+      "pss_snapshot_kib": 304280,
+      "native_heap_reported_mb": 250.4,
+      "additional_logged_runs": [
+        {"inference_latency_ms": 871, "inference_rtf": 0.1787767},
+        {"inference_latency_ms": 716, "inference_rtf": 0.1469622},
+        {"inference_latency_ms": 729, "inference_rtf": 0.1496305}
+      ]
+    }
+  ],
+  "latest_adb_meminfo_snapshot": {
+    "total_pss_kib": 304157,
+    "total_rss_kib": 387357,
+    "native_heap_pss_kib": 196956,
+    "java_heap_pss_kib": 27884,
+    "note": "Post-inference snapshot; not a sampled peak memory measurement."
+  }
+}

@@ -34,9 +34,15 @@ def test_android_staged_model_manifest_integrity():
     assert "dyn_int8_embed_int8" in ids
     assert "fp32_compact" in ids
     for m in manifest["models"]:
-        mdir = manifest_path.parent / m["id"]
+        if m.get("bundled", True):
+            mdir = manifest_path.parent / m["id"]
+        else:
+            mdir = Path("data/android_staged_models") / m["id"]
         assert (mdir / m["encoder_file"]).is_file()
         assert (mdir / m["decoder_file"]).is_file()
+        if m.get("decoder_layout") == "separate":
+            assert m.get("decoder_with_past_file")
+            assert (mdir / m["decoder_with_past_file"]).is_file()
         assert (mdir / "vocab.json").is_file()
         assert (mdir / "generation_config.json").is_file()
         assert m["required_runtime"] == "com.microsoft.onnxruntime:onnxruntime-android:1.32.0"

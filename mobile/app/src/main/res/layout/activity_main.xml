@@ -1,87 +1,342 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:orientation="vertical">
 
-    <LinearLayout
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        app:title="EdgeASR"
+        app:subtitle="Offline Whisper Tiny ONNX" />
 
-        <TextView
-            android:id="@+id/tvTitle"
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- TAB 1: TRANSCRIBE -->
+        <ScrollView
+            android:id="@+id/panelTranscribe"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="EdgeASR — Offline Whisper"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:paddingBottom="8dp" />
+            android:layout_height="match_parent"
+            android:padding="16dp">
 
-        <TextView
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Active Model:"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerTranscribeModel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp" />
+
+                <TextView
+                    android:id="@+id/tvModelStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="10dp"
+                    android:text="Status: Idle" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnRecordMic"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="Record Mic" />
+
+                    <Button
+                        android:id="@+id/btnImportWav"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:text="Import WAV" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnRunSample"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Run Bundled Sample (sample.wav)" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="14dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Transcription:"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnCopyText"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Copy" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvTranscription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textSize="16sp"
+                    android:paddingBottom="12dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="On-Device Metrics:"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTranscribeMetrics"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textSize="12sp"
+                    android:paddingTop="4dp"
+                    android:text="Run audio to measure latency, RTF, tokens, and memory." />
+
+                <TextView
+                    android:id="@+id/tvTranscribeError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#B00020"
+                    android:paddingTop="8dp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 2: BENCHMARK -->
+        <ScrollView
+            android:id="@+id/panelBenchmark"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Select Model:"
-            android:textStyle="bold"
-            android:paddingTop="4dp" />
+            android:layout_height="match_parent"
+            android:padding="16dp"
+            android:visibility="gone">
 
-        <Spinner
-            android:id="@+id/spinnerModel"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Benchmark Model:"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerBenchModel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="Dataset:"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerBenchDataset"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="8dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Threads:"
+                            android:textStyle="bold" />
+                        <Spinner
+                            android:id="@+id/spinnerThreads"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Warmups:"
+                            android:textStyle="bold" />
+                        <Spinner
+                            android:id="@+id/spinnerWarmups"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Reps:"
+                            android:textStyle="bold" />
+                        <Spinner
+                            android:id="@+id/spinnerReps"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="10dp">
+
+                    <Button
+                        android:id="@+id/btnStartBench"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="Start Benchmark" />
+
+                    <Button
+                        android:id="@+id/btnCancelBench"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:enabled="false"
+                        android:text="Cancel" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvBenchProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="Ready" />
+
+                <TextView
+                    android:id="@+id/tvBenchResults"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textSize="12sp"
+                    android:paddingTop="8dp"
+                    android:text="Benchmark results and exported paths will appear here." />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 3: COMPARE -->
+        <ScrollView
+            android:id="@+id/panelCompare"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp" />
+            android:layout_height="match_parent"
+            android:padding="16dp"
+            android:visibility="gone">
 
-        <TextView
-            android:id="@+id/tvModelStatus"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/btnRunParityCheck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Run Native Parity Check (vs PC Fixtures)" />
+
+                <TextView
+                    android:id="@+id/tvParityOutput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textSize="12sp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="12dp"
+                    android:text="Tap above to verify WhisperPreprocessor, Encoder, and Decoder Step-0 logits against Python fixtures." />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="On-Device Session Comparison &amp; PC Reference:"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvCompareTable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textSize="12sp"
+                    android:paddingTop="6dp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 4: ABOUT -->
+        <ScrollView
+            android:id="@+id/panelAbout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Model status: Idle"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp" />
+            android:layout_height="match_parent"
+            android:padding="16dp"
+            android:visibility="gone">
 
-        <Button
-            android:id="@+id/btnRunSample"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Run Bundled Test Audio (sample.wav)" />
+            <TextView
+                android:id="@+id/tvAboutContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textSize="12sp" />
+        </ScrollView>
+    </FrameLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Transcription:"
-            android:textStyle="bold"
-            android:paddingTop="14dp" />
-
-        <TextView
-            android:id="@+id/tvTranscription"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="—"
-            android:textSize="16sp"
-            android:paddingTop="4dp"
-            android:paddingBottom="12dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="On-Device &amp; Reference Metrics:"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvMetrics"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:fontFamily="monospace"
-            android:textSize="13sp"
-            android:text="Run inference to see device latency, RTF, and memory."
-            android:paddingTop="4dp" />
-
-        <TextView
-            android:id="@+id/tvError"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="#B00020"
-            android:paddingTop="8dp" />
-
-    </LinearLayout>
-</ScrollView>
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav_menu" />
+</LinearLayout>
