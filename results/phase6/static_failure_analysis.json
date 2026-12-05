@@ -1,0 +1,485 @@
+{
+  "timestamp_utc": "2026-12-05T00:27:22.141726+00:00",
+  "models": {
+    "onnx_fp32_compact": {
+      "utterance_count": 100,
+      "corpus_wer_pct": 6.1682,
+      "substitutions": 102,
+      "deletions": 7,
+      "insertions": 23,
+      "token_count_stats": {
+        "mean": 26.17,
+        "median": 23.0,
+        "max": 73
+      },
+      "max_token_limit_hits": 0,
+      "max_token_limit_pct": 0.0,
+      "empty_transcriptions": 0,
+      "repetition_failure_count": 0,
+      "repetition_failure_pct": 0.0,
+      "per_utt_wer_distribution": {
+        "median_pct": 2.06,
+        "p90_pct": 21.46,
+        "max_pct": 100.0,
+        "gt_50_pct_count": 2
+      },
+      "worst_5_cases": [
+        {
+          "sample_id": "8842-304647-0001",
+          "utt_wer_pct": 100.0,
+          "token_count": 11,
+          "repetition": false,
+          "S": 3,
+          "D": 0,
+          "I": 1,
+          "ref_norm": "quinci impara a stupirti",
+          "hyp_norm": "quinci em paras tu pierti"
+        },
+        {
+          "sample_id": "5694-64038-0020",
+          "utt_wer_pct": 60.0,
+          "token_count": 19,
+          "repetition": false,
+          "S": 4,
+          "D": 1,
+          "I": 1,
+          "ref_norm": "but after awhile jim says gentlemen ay ganny the law",
+          "hyp_norm": "but after a while jim says gentlemen i gany vabaw"
+        },
+        {
+          "sample_id": "5338-284437-0027",
+          "utt_wer_pct": 46.15,
+          "token_count": 17,
+          "repetition": false,
+          "S": 4,
+          "D": 0,
+          "I": 2,
+          "ref_norm": "a misfortune of birth placed me here and i cannot escape my fate",
+          "hyp_norm": "i am a sports and a birthplaceed me here and i cannot escape my fate"
+        },
+        {
+          "sample_id": "777-126732-0019",
+          "utt_wer_pct": 41.67,
+          "token_count": 17,
+          "repetition": false,
+          "S": 4,
+          "D": 0,
+          "I": 1,
+          "ref_norm": "it was karl yundt who was heard implacable to his last breath",
+          "hyp_norm": "it was called young he was heard and pluckable to his last breath"
+        },
+        {
+          "sample_id": "777-126732-0033",
+          "utt_wer_pct": 28.57,
+          "token_count": 14,
+          "repetition": false,
+          "S": 2,
+          "D": 0,
+          "I": 0,
+          "ref_norm": "comrade ossipon is face twitched with exasperation",
+          "hyp_norm": "comment ossopin is face twitched with exasperation"
+        }
+      ]
+    },
+    "dyn_int8_perchannel": {
+      "utterance_count": 100,
+      "corpus_wer_pct": 6.215,
+      "substitutions": 100,
+      "deletions": 10,
+      "insertions": 23,
+      "token_count_stats": {
+        "mean": 26.08,
+        "median": 22.5,
+        "max": 74
+      },
+      "max_token_limit_hits": 0,
+      "max_token_limit_pct": 0.0,
+      "empty_transcriptions": 0,
+      "repetition_failure_count": 0,
+      "repetition_failure_pct": 0.0,
+      "per_utt_wer_distribution": {
+        "median_pct": 2.15,
+        "p90_pct": 21.43,
+        "max_pct": 100.0,
+        "gt_50_pct_count": 3
+      },
+      "worst_5_cases": [
+        {
+          "sample_id": "8842-304647-0001",
+          "utt_wer_pct": 100.0,
+          "token_count": 11,
+          "repetition": false,
+          "S": 3,
+          "D": 0,
+          "I": 1,
+          "ref_norm": "quinci impara a stupirti",
+          "hyp_norm": "quinci em paras tu pierti"
+        },
+        {
+          "sample_id": "5694-64038-0020",
+          "utt_wer_pct": 60.0,
+          "token_count": 19,
+          "repetition": false,
+          "S": 4,
+          "D": 1,
+          "I": 1,
+          "ref_norm": "but after awhile jim says gentlemen ay ganny the law",
+          "hyp_norm": "but after a while jim says gentlemen i gany vabaw"
+        },
+        {
+          "sample_id": "5338-284437-0027",
+          "utt_wer_pct": 53.85,
+          "token_count": 14,
+          "repetition": false,
+          "S": 2,
+          "D": 3,
+          "I": 2,
+          "ref_norm": "a misfortune of birth placed me here and i cannot escape my fate",
+          "hyp_norm": "i am a sportsman of birthplace and i cannot escape my fate"
+        },
+        {
+          "sample_id": "777-126732-0019",
+          "utt_wer_pct": 33.33,
+          "token_count": 18,
+          "repetition": false,
+          "S": 3,
+          "D": 0,
+          "I": 1,
+          "ref_norm": "it was karl yundt who was heard implacable to his last breath",
+          "hyp_norm": "it was called youngt who was heard and placable to his last breath"
+        },
+        {
+          "sample_id": "777-126732-0033",
+          "utt_wer_pct": 28.57,
+          "token_count": 15,
+          "repetition": false,
+          "S": 2,
+          "D": 0,
+          "I": 0,
+          "ref_norm": "comrade ossipon is face twitched with exasperation",
+          "hyp_norm": "comment ossopin is face twitched with exasperation"
+        }
+      ]
+    },
+    "static_minmax_50": {
+      "utterance_count": 100,
+      "corpus_wer_pct": 150.7477,
+      "substitutions": 462,
+      "deletions": 378,
+      "insertions": 2386,
+      "token_count_stats": {
+        "mean": 46.23,
+        "median": 21.0,
+        "max": 224
+      },
+      "max_token_limit_hits": 13,
+      "max_token_limit_pct": 13.0,
+      "empty_transcriptions": 0,
+      "repetition_failure_count": 14,
+      "repetition_failure_pct": 14.0,
+      "per_utt_wer_distribution": {
+        "median_pct": 31.18,
+        "p90_pct": 412.01,
+        "max_pct": 2180.0,
+        "gt_50_pct_count": 41
+      },
+      "worst_5_cases": [
+        {
+          "sample_id": "5694-64038-0020",
+          "utt_wer_pct": 2180.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 6,
+          "D": 0,
+          "I": 212,
+          "ref_norm": "but after awhile jim says gentlemen ay ganny the law",
+          "hyp_norm": "but after a while jim says i am going to give you a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance"
+        },
+        {
+          "sample_id": "422-122949-0002",
+          "utt_wer_pct": 2180.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 7,
+          "D": 0,
+          "I": 211,
+          "ref_norm": "we truthful ones the nobility in ancient greece called themselves",
+          "hyp_norm": "we truthful one is the ability to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great way to make it a great"
+        },
+        {
+          "sample_id": "777-126732-0019",
+          "utt_wer_pct": 1358.33,
+          "token_count": 224,
+          "repetition": true,
+          "S": 9,
+          "D": 0,
+          "I": 154,
+          "ref_norm": "it was karl yundt who was heard implacable to his last breath",
+          "hyp_norm": "it was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was"
+        },
+        {
+          "sample_id": "5536-43358-0010",
+          "utt_wer_pct": 1000.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 18,
+          "D": 0,
+          "I": 202,
+          "ref_norm": "it was not then wholly from ignorance or improvidence that he failed to establish permanent towns and to develop a material civilization",
+          "hyp_norm": "it was not that the whole thing was not that the whole thing was not that the whole thing was not that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole thing was that the whole"
+        },
+        {
+          "sample_id": "84-121550-0000",
+          "utt_wer_pct": 862.5,
+          "token_count": 224,
+          "repetition": true,
+          "S": 13,
+          "D": 0,
+          "I": 194,
+          "ref_norm": "but with full ravishment the hours of prime singing received they in the midst of leaves that ever bore a burden to their rhymes",
+          "hyp_norm": "but with full ravish ment the hours of prime singing received the midst of the most of the lives of the most of the most of the lives of the most of the lives of the most of the most of the lives of the most of the most of the most of the lives of the most of the most of the most of the most of the lives of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of"
+        }
+      ]
+    },
+    "static_minmax_100": {
+      "utterance_count": 100,
+      "corpus_wer_pct": 124.3925,
+      "substitutions": 470,
+      "deletions": 402,
+      "insertions": 1790,
+      "token_count_stats": {
+        "mean": 42.44,
+        "median": 19.5,
+        "max": 224
+      },
+      "max_token_limit_hits": 11,
+      "max_token_limit_pct": 11.0,
+      "empty_transcriptions": 0,
+      "repetition_failure_count": 12,
+      "repetition_failure_pct": 12.0,
+      "per_utt_wer_distribution": {
+        "median_pct": 32.29,
+        "p90_pct": 267.31,
+        "max_pct": 2180.0,
+        "gt_50_pct_count": 40
+      },
+      "worst_5_cases": [
+        {
+          "sample_id": "5694-64038-0020",
+          "utt_wer_pct": 2180.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 6,
+          "D": 0,
+          "I": 212,
+          "ref_norm": "but after awhile jim says gentlemen ay ganny the law",
+          "hyp_norm": "but after a while jim says i am going to give you a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance"
+        },
+        {
+          "sample_id": "777-126732-0019",
+          "utt_wer_pct": 1375.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 9,
+          "D": 0,
+          "I": 156,
+          "ref_norm": "it was karl yundt who was heard implacable to his last breath",
+          "hyp_norm": "it was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called"
+        },
+        {
+          "sample_id": "2428-83705-0020",
+          "utt_wer_pct": 1315.38,
+          "token_count": 224,
+          "repetition": true,
+          "S": 4,
+          "D": 0,
+          "I": 167,
+          "ref_norm": "it was plain that together we should manage most comfortably delightfully in fact",
+          "hyp_norm": "it was playing that together we should manage most comfortably it is a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of a life ful of"
+        },
+        {
+          "sample_id": "3853-163249-0027",
+          "utt_wer_pct": 1085.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 15,
+          "D": 0,
+          "I": 202,
+          "ref_norm": "finding that lisha showed little enthusiasm on the subject she tried to rouse him by patriotic appeals of various sorts",
+          "hyp_norm": "finding that lai is show the little thing i am saying is that she is a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit of a little bit"
+        },
+        {
+          "sample_id": "2086-149220-0008",
+          "utt_wer_pct": 852.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 15,
+          "D": 0,
+          "I": 198,
+          "ref_norm": "it was evident that the race had degenerated like many a noble race besides in consequence of too strict a watchfulness to keep it pure",
+          "hyp_norm": "it was evident that the race had been generated like many of the men who had been able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to"
+        }
+      ]
+    },
+    "static_minmax_200": {
+      "utterance_count": 100,
+      "corpus_wer_pct": 107.243,
+      "substitutions": 412,
+      "deletions": 473,
+      "insertions": 1410,
+      "token_count_stats": {
+        "mean": 36.01,
+        "median": 19.0,
+        "max": 224
+      },
+      "max_token_limit_hits": 8,
+      "max_token_limit_pct": 8.0,
+      "empty_transcriptions": 0,
+      "repetition_failure_count": 10,
+      "repetition_failure_pct": 10.0,
+      "per_utt_wer_distribution": {
+        "median_pct": 31.62,
+        "p90_pct": 100.77,
+        "max_pct": 3157.14,
+        "gt_50_pct_count": 37
+      },
+      "worst_5_cases": [
+        {
+          "sample_id": "777-126732-0033",
+          "utt_wer_pct": 3157.14,
+          "token_count": 224,
+          "repetition": true,
+          "S": 7,
+          "D": 0,
+          "I": 214,
+          "ref_norm": "comrade ossipon is face twitched with exasperation",
+          "hyp_norm": "comment also in the comments and i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be talking about the fact that i am going to be"
+        },
+        {
+          "sample_id": "5694-64038-0020",
+          "utt_wer_pct": 2180.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 6,
+          "D": 0,
+          "I": 212,
+          "ref_norm": "but after awhile jim says gentlemen ay ganny the law",
+          "hyp_norm": "but after a while jim says i am going to give you a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance to get a chance"
+        },
+        {
+          "sample_id": "777-126732-0019",
+          "utt_wer_pct": 1266.67,
+          "token_count": 224,
+          "repetition": true,
+          "S": 9,
+          "D": 0,
+          "I": 143,
+          "ref_norm": "it was karl yundt who was heard implacable to his last breath",
+          "hyp_norm": "it was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know he was called you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know you know"
+        },
+        {
+          "sample_id": "84-121550-0000",
+          "utt_wer_pct": 862.5,
+          "token_count": 224,
+          "repetition": true,
+          "S": 13,
+          "D": 0,
+          "I": 194,
+          "ref_norm": "but with full ravishment the hours of prime singing received they in the midst of leaves that ever bore a burden to their rhymes",
+          "hyp_norm": "but with full ravish ment the hours of prime singing received the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of"
+        },
+        {
+          "sample_id": "251-136532-0008",
+          "utt_wer_pct": 820.83,
+          "token_count": 224,
+          "repetition": true,
+          "S": 20,
+          "D": 0,
+          "I": 177,
+          "ref_norm": "gloria standish who had dropped in for lunch was on the mezzanine fairly screaming into a radiophone extension dozen and a half of them",
+          "hyp_norm": "l orealist is stench was on the main scene and the scene was on the main scene and the scene was on the main scene and the scene was on the main scene and the scene was on the main scene and the scene was on the main scene and the scene was on the main scene and the scene was on the main scene and the scene was on the main scene and the scene was on the main scene and the scene was on the main scene and the scene was on the main scene was on the main scene and the scene was on the main scene was on the main scene and the scene was on the main scene was on the main scene and the scene was on the main scene was on the main scene and the scene was on the main scene and the scene was on the main scene was on the main scene and the scene was on the main scene was on the main scene and the scene was on the main scene was on the main scene and the scene was on the main scene was on the main scene"
+        }
+      ]
+    },
+    "static_minmax_100_conv": {
+      "utterance_count": 100,
+      "corpus_wer_pct": 123.5981,
+      "substitutions": 503,
+      "deletions": 341,
+      "insertions": 1801,
+      "token_count_stats": {
+        "mean": 42.23,
+        "median": 19.0,
+        "max": 224
+      },
+      "max_token_limit_hits": 11,
+      "max_token_limit_pct": 11.0,
+      "empty_transcriptions": 0,
+      "repetition_failure_count": 13,
+      "repetition_failure_pct": 13.0,
+      "per_utt_wer_distribution": {
+        "median_pct": 26.28,
+        "p90_pct": 273.52,
+        "max_pct": 1375.0,
+        "gt_50_pct_count": 36
+      },
+      "worst_5_cases": [
+        {
+          "sample_id": "777-126732-0019",
+          "utt_wer_pct": 1375.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 9,
+          "D": 0,
+          "I": 156,
+          "ref_norm": "it was karl yundt who was heard implacable to his last breath",
+          "hyp_norm": "it was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called he was called"
+        },
+        {
+          "sample_id": "2428-83705-0020",
+          "utt_wer_pct": 1369.23,
+          "token_count": 224,
+          "repetition": true,
+          "S": 4,
+          "D": 0,
+          "I": 174,
+          "ref_norm": "it was plain that together we should manage most comfortably delightfully in fact",
+          "hyp_norm": "it was playing that together we should manage most comfortably it was playing that together we should manage most comfortably it was playing that together we should manage most comfortably it was playing that together we should manage most comfortably it was playing that together we should manage most comfortably it was playing that together we should manage most comfortably it was playing that together we should manage most comfortably it was playing that together we should manage most comfortably it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was playing that together it was"
+        },
+        {
+          "sample_id": "6241-61943-0005",
+          "utt_wer_pct": 1229.41,
+          "token_count": 224,
+          "repetition": true,
+          "S": 3,
+          "D": 0,
+          "I": 206,
+          "ref_norm": "the fact is the castle is much later than the time of the heroic prince of denmark",
+          "hyp_norm": "the fact is the castle is much later than the time of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the hero of the"
+        },
+        {
+          "sample_id": "84-121550-0000",
+          "utt_wer_pct": 875.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 15,
+          "D": 0,
+          "I": 195,
+          "ref_norm": "but with full ravishment the hours of prime singing received they in the midst of leaves that ever bore a burden to their rhymes",
+          "hyp_norm": "but with full revisioning the hours of prime seeing the most of the most of the lives of the most of the lives of the most of the lives of the most of the lives of the most of the lives of the most of the lives of the most of the lives of the most of the lives of the most of the most of the lives of the most of the most of the lives of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of the most of"
+        },
+        {
+          "sample_id": "2086-149220-0008",
+          "utt_wer_pct": 844.0,
+          "token_count": 224,
+          "repetition": true,
+          "S": 14,
+          "D": 0,
+          "I": 197,
+          "ref_norm": "it was evident that the race had degenerated like many a noble race besides in consequence of too strict a watchfulness to keep it pure",
+          "hyp_norm": "it was evident that the race had degenerated like many of the men who had been able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to"
+        }
+      ]
+    }
+  }
+}

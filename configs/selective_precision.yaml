@@ -1,0 +1,25 @@
+phase6:
+  output_dir: "results/phase6"
+  models_root: "models"
+  seed: 42
+  cpu_threads: 4
+  warmup_iterations: 3
+  performance_repetitions: 5
+  dev_manifest_full: "data/manifests/dev-clean-100.csv"
+  # Representative 15-sample screening subset (includes static failure cases + clean cases)
+  screening_sample_count: 15
+  screening_manifest: "data/manifests/dev-clean-15-screen.csv"
+  max_new_tokens: 224
+
+targets:
+  max_deployment_mb: 60.0
+  max_wer_increase_pp: 1.0
+  max_rtf: 1.0
+
+architecture:
+  encoder_layers: 4
+  decoder_layers: 4
+  d_model: 384
+  num_heads: 6
+  ffn_dim: 1536
+  vocab_size: 51864

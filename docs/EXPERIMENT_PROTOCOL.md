@@ -25,7 +25,7 @@ All baselines and quantized variants must use identical:
 - Use `jiwer` (`4.0.0`) with an identical text normalization pipeline applied to **both** reference transcripts and model hypotheses:
   - Lowercasing, punctuation removal, whitespace collapsing, and standardized English number/contraction normalization (e.g., Whisper English text normalizer or documented `jiwer` transform).
 - **Whisper English Normalizer Note**: `EnglishTextNormalizer` converts English number words to digits (e.g., `"twenty-one"` -> `"21"`), and `normalizer.json` from `models/whisper-tiny-en-fp32/` is loaded consistently for both references and predictions.
-- **Phase 4 Calibration Provenance**: Calibration uses `data/manifests/calibration-{50,100,200,500}.csv` from `LibriSpeech train-clean-100` (`seed=42`), strictly disjoint from `dev-clean` and `test-*`, streamed via `WhisperStreamingCalibrationReader` without modifying dev/test splits.
+- **Generation Diagnostics**: Starting in Phase 6, all accuracy summaries also report `mean_generated_tokens`, `ms_per_generated_token`, `max_token_limit_hits`, and `repetition_failure_count` so premature termination or repetition loops cannot distort latency comparisons.
   - Absolute WER delta (`WER_quantized - WER_fp32` in percentage points)
   - Relative WER change (%)
 

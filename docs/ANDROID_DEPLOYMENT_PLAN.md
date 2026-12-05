@@ -8,7 +8,7 @@
   - `adb`: Installed (`C:\Users\marat\AppData\Local\Android\Sdk\platform-tools\adb.exe`) — **no physical Android device attached** (`adb devices` empty)
   - `gradle` / `sdkmanager`: Not on `PATH`
   - `ANDROID_HOME` / `ANDROID_SDK_ROOT`: Unset
-- **Status**: Native Android build and on-device execution remain **pending** until Android Studio / Gradle SDK and a physical test handset are connected.
+- **Phase 7A Native App (`mobile/`)**: Implemented `EdgeASR` (`com.edgeasr.app`) with Kotlin `WavReader`, `WhisperPreprocessor`, `WhisperOnnxEngine`, `WhisperTokenizer`, and `MainActivity` using `com.microsoft.onnxruntime:onnxruntime-android:1.32.0`. See [ANDROID_SETUP.md](ANDROID_SETUP.md), [ANDROID_IMPLEMENTATION.md](ANDROID_IMPLEMENTATION.md), and [ANDROID_SMOKE_TEST.md](ANDROID_SMOKE_TEST.md).
 
 ## 2. Early ONNX Runtime Mobile Usability Findings
 
@@ -29,5 +29,9 @@ Ran `python -m onnxruntime.tools.check_onnx_model_mobile_usability` on all three
    - Steps `1..N`: Loop `decoder_with_past_model` feeding greedy `argmax` token + `past_key_values.*` (note: encoder cross-attention KVs are static across decoding steps and can be reused directly) until `eos_token_id` (`50256`) or `max_new_tokens`.
 4. **Tokenizer**: Lightweight Kotlin BPE decoder using `vocab.json` + `merges.txt` + `suppress_tokens` / `begin_suppress_tokens` masks from `generation_config.json`.
 5. **Memory & Threading Risks**:
-   - Static INT8 QDQ (`minmax_50/100/200`) achieves `0.068–0.070` RTF on PC CPU (`check_onnx_model_mobile_usability` recommends `CPUExecutionProvider`), but static activation clipping on attention/GELU causes `>100%` WER; therefore **Dynamic INT8 Per-Channel** remains the active deployment candidate pending Phase 6 selective-precision.
+   - **Phase 6 Android Shortlist (`CPUExecutionProvider`, standard `ai.onnx` opset 18)**:
+     1. **`DynINT8 + EmbedINT8` (`68.21 MB`, `6.31%` WER, `0.0682` RTF)** — primary mobile candidate (best size/speed/accuracy balance).
+     2. **`DynINT8 + EmbedFP16` (`87.91 MB`, `6.21%` WER, `0.0734` RTF)** — zero-degradation fallback.
+     3. **`Selective StatEnc(NoFFN) + StatDec` (`5.61%` WER, `0.0828` RTF)** — selective static QDQ candidate.
+     4. **`ONNX FP32 Compact` (`156.83 MB`, `6.17%` WER, `0.1510` RTF)** — on-device FP32 baseline.
    - Configure `OrtSession.SessionOptions.setIntraOpNumThreads(...)` (benchmarked in Phase 8 thread-scaling tests).

@@ -28,24 +28,14 @@ The core research goal is to identify the quantization scheme and mobile runtime
   - Final Evaluation: `LibriSpeech test-clean` and `test-other`
   - Robustness: Controlled noisy speech and licensed accented speech
 
-## Current Verified Progress (Phase 0, Phase 1, & Phase 2 PC Complete)
+## Current Verified Progress (Phases 0–4 & Phase 6 PC Complete)
 
-- **Environment**: Windows (PowerShell), Python 3.11.0 (`.venv`), NVIDIA RTX 2050 (4 GB VRAM, Driver 610.91 / CUDA 13.3 in `results/hardware_info.txt`), PyTorch `2.11.0+cu128`, Transformers `4.57.6`, Optimum `2.1.0`, Optimum ONNX `0.1.0`, ONNX `1.23.2`, ONNX Runtime `1.32.0`, Datasets `4.4.1`, NumPy `2.2.6`. All dependencies passed `pip check` and import verification.
-- **Models**:
-  - PyTorch FP32 (`models/whisper-tiny-en-fp32/`): `37,760,256` params, `151.0601 MB` (`model.safetensors`), `156.5624 MB` complete dir.
-  - ONNX FP32 (`models/whisper-tiny-en-onnx-fp32/`): `encoder_model.onnx` (`32.8783 MB`), `decoder_model.onnx` (`197.9956 MB`), `decoder_with_past_model.onnx` (`193.2590 MB`), `429.6352 MB` complete dir (unmerged decoder weights).
-- **Phase 1 & Phase 2 Verified Benchmarks (`LibriSpeech dev-clean-100`, seed 42, 4 CPU threads)**:
-  - **PyTorch FP32 CUDA (100 samples)**: WER `6.17%` (`S=102, D=7, I=23`), `inf_RTF=0.0759`, `e2e_RTF=0.0798`, Peak CUDA `191.73 MB`.
-  - **PyTorch FP32 CPU (100 samples)**: WER `6.17%` (`S=102, D=7, I=23`), `inf_RTF=0.1693`, `e2e_RTF=0.1732`, `inf_median=1.2035 s`, Peak sampled RSS `972.08 MB`.
-  - **ONNX FP32 CPU (100 samples)**: WER `6.17%` (`S=102, D=7, I=23`, **0.0000 pp diff**), `inf_RTF=0.2233`, `e2e_RTF=0.2279`, `inf_median=1.1503 s`, Peak sampled RSS `1551.09 MB`.
-- **Phase 3 Verified Results (`dev-clean-100`, 4 CPU threads, `allow_spinning=False`)**:
-  - **ONNX FP32 Compact**: `156.83 MB` (`-63.50%` vs unmerged `429.64 MB`), `6.17%` WER, `inf_RTF=0.1510` (`inf_median=1.2122 s`).
-  - **ONNX FP16-Storage**: `217.93 MB` (unmerged; CPU FP16-storage/FP32-compute), `6.17%` WER, `inf_RTF=0.1106` (`inf_median=1.0340 s`).
-  - **ONNX Dynamic INT8 Per-Tensor**: `127.34 MB`, `6.50%` WER (`+0.33 pp`), `inf_RTF=0.1039` (`inf_median=0.8720 s`).
-- **Phase 4 Verified Results (`dev-clean-100`, 4 CPU threads, `allow_spinning=False`)**:
-  - Disjoint `train-clean-100` calibration manifests (`50`, `100`, `200`, `500` utterances) prepared via streaming.
-  - Static `MinMax` (`QUInt8` asymmetric activations) achieved **`0.5690 s` median latency** (`0.0687` RTF at `100` samples, `127.79 MB`), faster than Dynamic INT8 (`0.7658 s`), but degraded WER to `107.24%–150.75%` due to static activation clipping on Transformer attention/GELU outliers.
-  - **Best Quantized Model So Far**: **Dynamic INT8 Per-Channel** (`127.74 MB`, `6.2150%` WER, `0.0921` RTF).
+- **Environment**: Windows (PowerShell), Python 3.11.0 (`.venv`), NVIDIA RTX 2050 (4 GB VRAM, Driver 610.91 / CUDA 13.3 in `results/hardware_info.txt`), PyTorch `2.11.0+cu128`, Transformers `4.57.6`, Optimum `2.1.0`, Optimum ONNX `0.1.0`, ONNX `1.23.2`, ONNX Runtime `1.32.0`, Datasets `4.4.1`, NumPy `2.2.6`.
+- **Phase 6 Verified Results (`dev-clean-100`, 4 CPU threads, `allow_spinning=False`)**:
+  - **Root Cause of Static INT8 Collapse**: `100%` of the static WER collapse (`124.39%`–`256.44%`) came from the Static INT8 Encoder (`70.5%` rel L2 error, driven by encoder `FFN` and `layer_3`); Static INT8 Decoder alone preserved `7.40%`–`7.67%` screening WER.
+  - **Selective Static (`StatEnc No-FFN + StatDec`)**: **`5.61%` WER** (`-0.56 pp` vs FP32), `0.0828` RTF, `0.7199 s` median.
+  - **Best Android Candidate (`DynINT8 + EmbedINT8`)**: **`68.21 MB`** (`-56.5%` vs Compact FP32 `156.83 MB`), **`6.31%` WER (`+0.14 pp`)**, **`0.0682` RTF (`0.5577 s` median, `2.17x` speedup)**.
+  - **Smallest Sub-60 MB Candidate (`DynINT8 + EmbedINT4`)**: `58.25 MB` (`22.06%` WER — exceeds `+1.0 pp` threshold).
 
 ## Proposed Device Targets (Provisional)
 
@@ -118,4 +108,10 @@ ondevice_asr/
 - [Dynamic INT8 Quantization](docs/DYNAMIC_QUANTIZATION.md)
 - [Calibration Pipeline](docs/CALIBRATION.md)
 - [Static INT8 Quantization](docs/STATIC_QUANTIZATION.md)
+- [Layer Sensitivity & Static Failure Analysis](docs/LAYER_SENSITIVITY.md)
+- [Embedding Compression](docs/EMBEDDING_COMPRESSION.md)
+- [Selective-Precision Quantization](docs/SELECTIVE_PRECISION.md)
+- [Android Setup & Build](docs/ANDROID_SETUP.md)
+- [Android Implementation](docs/ANDROID_IMPLEMENTATION.md)
+- [Android Smoke Test](docs/ANDROID_SMOKE_TEST.md)
 - [Agent & Engineering Rules](AGENTS.md)

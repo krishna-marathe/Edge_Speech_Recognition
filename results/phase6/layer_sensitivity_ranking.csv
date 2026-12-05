@@ -1,0 +1,7 @@
+experiment,excluded_node_count,enc_int8_coverage_pct,enc_rel_l2_error,dec_logits_rel_l2,wer_percent,substitutions,deletions,insertions,mean_tokens,repetition_hits,inf_rtf,total_size_mb
+enc_no_ffn,8,9.16,0.5039,0.5483,5.7534,16,0,5,30.0,0,0.0835,141.89
+enc_no_layer3,8,31.4,0.502,0.3686,6.5753,16,2,6,29.87,0,0.0826,133.07
+enc_no_layer0_3_and_act_matmul,20,15.93,0.0356,0.2347,7.3973,20,0,7,30.27,0,0.0814,138.33
+enc_const_only (excl act_matmul),8,61.02,0.4944,0.664,96.9863,100,54,200,39.07,2,0.0954,127.77
+enc_no_self_attn_proj,16,25.26,0.7024,0.7398,142.4658,71,78,371,48.0,2,0.1174,134.81
+enc_no_layer0,8,31.4,0.5932,0.6043,238.6301,140,48,683,88.47,4,0.1931,133.07

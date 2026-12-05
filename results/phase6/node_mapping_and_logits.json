@@ -1,0 +1,132 @@
+{
+  "timestamp_utc": "2026-12-05T00:28:00.543327+00:00",
+  "encoder_node_mapping": {
+    "conv_frontend": 2,
+    "ffn": 8,
+    "normalization": 9,
+    "self_attn_act_matmul": 8,
+    "self_attn_proj": 16,
+    "softmax": 4
+  },
+  "decoder_node_mapping": {
+    "cross_attn_act_matmul": 8,
+    "cross_attn_proj": 16,
+    "ffn": 8,
+    "lm_head": 1,
+    "normalization": 13,
+    "self_attn_act_matmul": 8,
+    "self_attn_proj": 16,
+    "softmax": 8,
+    "token_embedding": 1
+  },
+  "encoder_layer_groups": {
+    "layer_0:ffn": 2,
+    "layer_0:normalization": 2,
+    "layer_0:self_attn_act_matmul": 2,
+    "layer_0:self_attn_proj": 4,
+    "layer_0:softmax": 1,
+    "layer_1:ffn": 2,
+    "layer_1:normalization": 2,
+    "layer_1:self_attn_act_matmul": 2,
+    "layer_1:self_attn_proj": 4,
+    "layer_1:softmax": 1,
+    "layer_2:ffn": 2,
+    "layer_2:normalization": 2,
+    "layer_2:self_attn_act_matmul": 2,
+    "layer_2:self_attn_proj": 4,
+    "layer_2:softmax": 1,
+    "layer_3:ffn": 2,
+    "layer_3:normalization": 2,
+    "layer_3:self_attn_act_matmul": 2,
+    "layer_3:self_attn_proj": 4,
+    "layer_3:softmax": 1,
+    "non_layer:conv_frontend": 2,
+    "non_layer:normalization": 1
+  },
+  "decoder_layer_groups": {
+    "layer_0:cross_attn_act_matmul": 2,
+    "layer_0:cross_attn_proj": 4,
+    "layer_0:ffn": 2,
+    "layer_0:normalization": 3,
+    "layer_0:self_attn_act_matmul": 2,
+    "layer_0:self_attn_proj": 4,
+    "layer_0:softmax": 2,
+    "layer_1:cross_attn_act_matmul": 2,
+    "layer_1:cross_attn_proj": 4,
+    "layer_1:ffn": 2,
+    "layer_1:normalization": 3,
+    "layer_1:self_attn_act_matmul": 2,
+    "layer_1:self_attn_proj": 4,
+    "layer_1:softmax": 2,
+    "layer_2:cross_attn_act_matmul": 2,
+    "layer_2:cross_attn_proj": 4,
+    "layer_2:ffn": 2,
+    "layer_2:normalization": 3,
+    "layer_2:self_attn_act_matmul": 2,
+    "layer_2:self_attn_proj": 4,
+    "layer_2:softmax": 2,
+    "layer_3:cross_attn_act_matmul": 2,
+    "layer_3:cross_attn_proj": 4,
+    "layer_3:ffn": 2,
+    "layer_3:normalization": 3,
+    "layer_3:self_attn_act_matmul": 2,
+    "layer_3:self_attn_proj": 4,
+    "layer_3:softmax": 2,
+    "non_layer:lm_head": 1,
+    "non_layer:normalization": 1,
+    "non_layer:token_embedding": 1
+  },
+  "logit_comparisons": [
+    {
+      "candidate_dir": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-onnx-int8-perchannel",
+      "encoder_diff": {
+        "max_abs_diff": 0.8497347831726074,
+        "mean_abs_diff": 0.057080032660583556,
+        "rel_l2_error": 0.06790317204261259
+      },
+      "decoder_step0_logits_diff": {
+        "max_abs_diff": 1.576700210571289,
+        "mean_abs_diff": 0.5023986691816321,
+        "rel_l2_error": 0.08584910302511975
+      },
+      "ref_top1_token": 35941,
+      "cand_top1_token": 35941,
+      "top1_match": true,
+      "name": "dyn_int8_perchannel"
+    },
+    {
+      "candidate_dir": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-onnx-static-minmax_100",
+      "encoder_diff": {
+        "max_abs_diff": 15.325808048248291,
+        "mean_abs_diff": 0.5895896888374302,
+        "rel_l2_error": 0.7047990004706711
+      },
+      "decoder_step0_logits_diff": {
+        "max_abs_diff": 8.871082782745361,
+        "mean_abs_diff": 3.8306441045506006,
+        "rel_l2_error": 0.7149399915495758
+      },
+      "ref_top1_token": 35941,
+      "cand_top1_token": 35941,
+      "top1_match": true,
+      "name": "static_minmax_100"
+    },
+    {
+      "candidate_dir": "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\models\\whisper-tiny-en-onnx-static-minmax_200",
+      "encoder_diff": {
+        "max_abs_diff": 15.33171796798706,
+        "mean_abs_diff": 0.5914897737684638,
+        "rel_l2_error": 0.7066799038377871
+      },
+      "decoder_step0_logits_diff": {
+        "max_abs_diff": 8.69166612625122,
+        "mean_abs_diff": 4.049551397735564,
+        "rel_l2_error": 0.7202706745231481
+      },
+      "ref_top1_token": 35941,
+      "cand_top1_token": 35941,
+      "top1_match": true,
+      "name": "static_minmax_200"
+    }
+  ]
+}

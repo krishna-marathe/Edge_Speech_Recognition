@@ -1,0 +1,10 @@
+label,tag,total_artifact_mb,meets_60mb_target,compression_vs_compact_fp32,wer_percent,wer_delta_vs_fp32_pp,meets_1pp_wer_target,substitutions,deletions,insertions,mean_tokens,ms_per_token,max_token_hits,repetition_hits,perf_inf_rtf,perf_e2e_rtf,perf_inf_median_s,perf_inf_p95_s,speedup_vs_compact_fp32,load_time_s,rss_sampled_peak_mb
+ONNX FP32 Compact,fp32_compact,156.83,False,1.0,6.1682,0.0,True,102,7,23,,,,,0.150951,0.15358,1.2122,2.4668,1.0,1.9784,1513.56
+ONNX FP16-Storage,fp16_storage,217.93,False,0.72,6.1682,0.0,True,102,7,23,,,,,0.110633,0.112507,1.034,1.3473,1.172,2.2328,1504.23
+DynINT8 PerChannel,dyn_perchannel,127.74,False,1.228,6.215,0.0468,True,100,10,23,,,,,0.092081,0.094227,0.7658,1.4771,1.583,1.6924,1074.93
+DynINT8 + EmbedFP16,embed_fp16,87.91,False,1.784,6.215,0.0468,True,100,10,23,26.08,96.479,0,0,0.073433,0.075009,0.6302,1.1937,1.924,1.0314,1038.55
+DynINT8 + EmbedINT8,embed_int8,68.21,False,2.299,6.3084,0.1402,True,99,10,26,26.08,22.171,0,0,0.068206,0.069557,0.5577,1.1098,2.174,1.0017,1016.93
+DynINT8 + EmbedINT4,embed_int4,58.25,True,2.692,22.0561,15.8879,False,180,120,172,28.0,24.474,1,3,0.070591,0.071952,0.5545,1.2455,2.186,1.3942,1011.5
+Selective DynEnc+StatDec,sel_dynenc_statdec,127.78,False,1.227,6.215,0.0468,True,103,5,25,26.08,23.742,0,0,1.160512,1.162862,1.1084,3.1333,1.094,1.2355,1078.3
+Selective DynEnc+StatDec+INT4,sel_dynenc_statdec_int4,58.28,True,2.691,36.729,30.5608,False,202,58,526,33.69,26.512,4,4,0.135869,0.137311,0.6303,4.0138,1.923,3.9072,1017.31
+Selective StatEnc(NoFFN)+StatDec,sel_stat_noffn,141.89,False,1.105,5.6075,-0.5607,True,96,4,20,26.02,231.54,0,0,0.082832,0.08418,0.7199,1.3143,1.684,1.2903,1152.24

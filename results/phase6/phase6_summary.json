@@ -1,0 +1,344 @@
+{
+  "comparison_rows": [
+    {
+      "label": "ONNX FP32 Compact",
+      "tag": "fp32_compact",
+      "total_artifact_mb": 156.83,
+      "meets_60mb_target": false,
+      "compression_vs_compact_fp32": 1.0,
+      "wer_percent": 6.1682,
+      "wer_delta_vs_fp32_pp": 0.0,
+      "meets_1pp_wer_target": true,
+      "substitutions": 102,
+      "deletions": 7,
+      "insertions": 23,
+      "mean_tokens": null,
+      "ms_per_token": null,
+      "max_token_hits": null,
+      "repetition_hits": null,
+      "perf_inf_rtf": 0.150951,
+      "perf_e2e_rtf": 0.15358,
+      "perf_inf_median_s": 1.2122,
+      "perf_inf_p95_s": 2.4668,
+      "speedup_vs_compact_fp32": 1.0,
+      "load_time_s": 1.9784,
+      "rss_sampled_peak_mb": 1513.56
+    },
+    {
+      "label": "ONNX FP16-Storage",
+      "tag": "fp16_storage",
+      "total_artifact_mb": 217.93,
+      "meets_60mb_target": false,
+      "compression_vs_compact_fp32": 0.72,
+      "wer_percent": 6.1682,
+      "wer_delta_vs_fp32_pp": 0.0,
+      "meets_1pp_wer_target": true,
+      "substitutions": 102,
+      "deletions": 7,
+      "insertions": 23,
+      "mean_tokens": null,
+      "ms_per_token": null,
+      "max_token_hits": null,
+      "repetition_hits": null,
+      "perf_inf_rtf": 0.110633,
+      "perf_e2e_rtf": 0.112507,
+      "perf_inf_median_s": 1.034,
+      "perf_inf_p95_s": 1.3473,
+      "speedup_vs_compact_fp32": 1.172,
+      "load_time_s": 2.2328,
+      "rss_sampled_peak_mb": 1504.23
+    },
+    {
+      "label": "DynINT8 PerChannel",
+      "tag": "dyn_perchannel",
+      "total_artifact_mb": 127.74,
+      "meets_60mb_target": false,
+      "compression_vs_compact_fp32": 1.228,
+      "wer_percent": 6.215,
+      "wer_delta_vs_fp32_pp": 0.0468,
+      "meets_1pp_wer_target": true,
+      "substitutions": 100,
+      "deletions": 10,
+      "insertions": 23,
+      "mean_tokens": null,
+      "ms_per_token": null,
+      "max_token_hits": null,
+      "repetition_hits": null,
+      "perf_inf_rtf": 0.092081,
+      "perf_e2e_rtf": 0.094227,
+      "perf_inf_median_s": 0.7658,
+      "perf_inf_p95_s": 1.4771,
+      "speedup_vs_compact_fp32": 1.583,
+      "load_time_s": 1.6924,
+      "rss_sampled_peak_mb": 1074.93
+    },
+    {
+      "label": "DynINT8 + EmbedFP16",
+      "tag": "embed_fp16",
+      "total_artifact_mb": 87.91,
+      "meets_60mb_target": false,
+      "compression_vs_compact_fp32": 1.784,
+      "wer_percent": 6.215,
+      "wer_delta_vs_fp32_pp": 0.0468,
+      "meets_1pp_wer_target": true,
+      "substitutions": 100,
+      "deletions": 10,
+      "insertions": 23,
+      "mean_tokens": 26.08,
+      "ms_per_token": 96.479,
+      "max_token_hits": 0,
+      "repetition_hits": 0,
+      "perf_inf_rtf": 0.073433,
+      "perf_e2e_rtf": 0.075009,
+      "perf_inf_median_s": 0.6302,
+      "perf_inf_p95_s": 1.1937,
+      "speedup_vs_compact_fp32": 1.924,
+      "load_time_s": 1.0314,
+      "rss_sampled_peak_mb": 1038.55
+    },
+    {
+      "label": "DynINT8 + EmbedINT8",
+      "tag": "embed_int8",
+      "total_artifact_mb": 68.21,
+      "meets_60mb_target": false,
+      "compression_vs_compact_fp32": 2.299,
+      "wer_percent": 6.3084,
+      "wer_delta_vs_fp32_pp": 0.1402,
+      "meets_1pp_wer_target": true,
+      "substitutions": 99,
+      "deletions": 10,
+      "insertions": 26,
+      "mean_tokens": 26.08,
+      "ms_per_token": 22.171,
+      "max_token_hits": 0,
+      "repetition_hits": 0,
+      "perf_inf_rtf": 0.068206,
+      "perf_e2e_rtf": 0.069557,
+      "perf_inf_median_s": 0.5577,
+      "perf_inf_p95_s": 1.1098,
+      "speedup_vs_compact_fp32": 2.174,
+      "load_time_s": 1.0017,
+      "rss_sampled_peak_mb": 1016.93
+    },
+    {
+      "label": "DynINT8 + EmbedINT4",
+      "tag": "embed_int4",
+      "total_artifact_mb": 58.25,
+      "meets_60mb_target": true,
+      "compression_vs_compact_fp32": 2.692,
+      "wer_percent": 22.0561,
+      "wer_delta_vs_fp32_pp": 15.8879,
+      "meets_1pp_wer_target": false,
+      "substitutions": 180,
+      "deletions": 120,
+      "insertions": 172,
+      "mean_tokens": 28.0,
+      "ms_per_token": 24.474,
+      "max_token_hits": 1,
+      "repetition_hits": 3,
+      "perf_inf_rtf": 0.070591,
+      "perf_e2e_rtf": 0.071952,
+      "perf_inf_median_s": 0.5545,
+      "perf_inf_p95_s": 1.2455,
+      "speedup_vs_compact_fp32": 2.186,
+      "load_time_s": 1.3942,
+      "rss_sampled_peak_mb": 1011.5
+    },
+    {
+      "label": "Selective DynEnc+StatDec",
+      "tag": "sel_dynenc_statdec",
+      "total_artifact_mb": 127.78,
+      "meets_60mb_target": false,
+      "compression_vs_compact_fp32": 1.227,
+      "wer_percent": 6.215,
+      "wer_delta_vs_fp32_pp": 0.0468,
+      "meets_1pp_wer_target": true,
+      "substitutions": 103,
+      "deletions": 5,
+      "insertions": 25,
+      "mean_tokens": 26.08,
+      "ms_per_token": 23.742,
+      "max_token_hits": 0,
+      "repetition_hits": 0,
+      "perf_inf_rtf": 1.160512,
+      "perf_e2e_rtf": 1.162862,
+      "perf_inf_median_s": 1.1084,
+      "perf_inf_p95_s": 3.1333,
+      "speedup_vs_compact_fp32": 1.094,
+      "load_time_s": 1.2355,
+      "rss_sampled_peak_mb": 1078.3
+    },
+    {
+      "label": "Selective DynEnc+StatDec+INT4",
+      "tag": "sel_dynenc_statdec_int4",
+      "total_artifact_mb": 58.28,
+      "meets_60mb_target": true,
+      "compression_vs_compact_fp32": 2.691,
+      "wer_percent": 36.729,
+      "wer_delta_vs_fp32_pp": 30.5608,
+      "meets_1pp_wer_target": false,
+      "substitutions": 202,
+      "deletions": 58,
+      "insertions": 526,
+      "mean_tokens": 33.69,
+      "ms_per_token": 26.512,
+      "max_token_hits": 4,
+      "repetition_hits": 4,
+      "perf_inf_rtf": 0.135869,
+      "perf_e2e_rtf": 0.137311,
+      "perf_inf_median_s": 0.6303,
+      "perf_inf_p95_s": 4.0138,
+      "speedup_vs_compact_fp32": 1.923,
+      "load_time_s": 3.9072,
+      "rss_sampled_peak_mb": 1017.31
+    },
+    {
+      "label": "Selective StatEnc(NoFFN)+StatDec",
+      "tag": "sel_stat_noffn",
+      "total_artifact_mb": 141.89,
+      "meets_60mb_target": false,
+      "compression_vs_compact_fp32": 1.105,
+      "wer_percent": 5.6075,
+      "wer_delta_vs_fp32_pp": -0.5607,
+      "meets_1pp_wer_target": true,
+      "substitutions": 96,
+      "deletions": 4,
+      "insertions": 20,
+      "mean_tokens": 26.02,
+      "ms_per_token": 231.54,
+      "max_token_hits": 0,
+      "repetition_hits": 0,
+      "perf_inf_rtf": 0.082832,
+      "perf_e2e_rtf": 0.08418,
+      "perf_inf_median_s": 0.7199,
+      "perf_inf_p95_s": 1.3143,
+      "speedup_vs_compact_fp32": 1.684,
+      "load_time_s": 1.2903,
+      "rss_sampled_peak_mb": 1152.24
+    }
+  ],
+  "mobile_usability_checks": {
+    "fp32_compact": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "fp16_storage": {
+      "decoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "decoder_with_past_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "dyn_perchannel": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "embed_fp16": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "embed_int8": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "embed_int4": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "sel_dynenc_statdec": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "sel_dynenc_statdec_int4": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    },
+    "sel_stat_noffn": {
+      "decoder_model_merged.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      },
+      "encoder_model.onnx": {
+        "returncode": 0,
+        "nnapi_recommended": false,
+        "cpu_ep_recommended": true
+      }
+    }
+  },
+  "generated_charts": [
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase6\\charts\\encoder_vs_decoder_sensitivity.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase6\\charts\\layer_sensitivity_ranking.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase6\\charts\\embedding_precision_vs_wer.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase6\\charts\\embedding_precision_vs_size.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase6\\charts\\wer_vs_latency.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase6\\charts\\wer_vs_model_size.png",
+    "C:\\Users\\marat\\Downloads\\3 rd Year\\ondevice_asr\\results\\phase6\\charts\\final_candidate_comparison.png"
+  ]
+}

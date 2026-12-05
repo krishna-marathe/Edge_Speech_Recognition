@@ -1,0 +1,13 @@
+{
+  "audit_date": "2026-12-05",
+  "findings": [
+    {
+      "item": "Hybrid DynINT8_Enc + StatINT8_Dec RTF = 0.854 in encoder_decoder_sensitivity.csv",
+      "explanation": "Mathematically matches the 15-sample screening run where an OS background/sleep pause inflated inference time; steady-state 100-sample accuracy-pass RTF in predictions.csv is 0.0807 (61.92s / 766.96s)."
+    },
+    {
+      "item": "Selective DynEnc+StatDec RTF = 1.1605 in phase6_comparison.csv",
+      "explanation": "Mathematically verified from performance_reps.csv (268.2524s / 231.15s = 1.160512). Caused by a single outlier repetition (5536-43363-0009 rep 4 = 238.2117s, 11.41 RTF) while reps 1,2,3,5 ran at 2.33s-3.33s (0.112-0.160 RTF). Steady-state 100-sample accuracy-pass aggregate RTF is 0.0807."
+    }
+  ]
+}

@@ -23,6 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from eval.analyze_generation_errors import detect_repetition
 from eval.memory import (
     MemoryReport,
     RSSSampler,
@@ -154,6 +155,9 @@ def run_accuracy_mode(
     inf_latencies: list[float] = []
     e2e_latencies: list[float] = []
     durations: list[float] = []
+    token_counts: list[int] = []
+    max_token_hits = 0
+    repetition_hits = 0
 
     predictions_csv_path.parent.mkdir(parents=True, exist_ok=True)
     with predictions_csv_path.open("w", encoding="utf-8", newline="") as f:
@@ -191,6 +195,11 @@ def run_accuracy_mode(
             inf_latencies.append(result.inference_latency_s)
             e2e_latencies.append(result.end_to_end_latency_s)
             durations.append(result.audio_duration_s)
+            token_counts.append(result.token_count)
+            if result.token_count >= 224:
+                max_token_hits += 1
+            if detect_repetition(pred_norm):
+                repetition_hits += 1
 
             writer.writerow(
                 {
@@ -215,6 +224,9 @@ def run_accuracy_mode(
     total_inf_s = float(sum(inf_latencies))
     total_e2e_s = float(sum(e2e_latencies))
 
+    total_tokens = int(sum(token_counts))
+    ms_per_token = round((total_inf_s * 1000.0) / total_tokens, 3) if total_tokens > 0 else 0.0
+
     return {
         "utterance_count": wer_res.utterance_count,
         "total_audio_duration_s": round(total_audio_s, 6),
@@ -226,6 +238,14 @@ def run_accuracy_mode(
         "hits": wer_res.hits,
         "ref_words": wer_res.ref_words,
         "hyp_words": wer_res.hyp_words,
+        "total_generated_tokens": total_tokens,
+        "mean_generated_tokens": round(float(np.mean(token_counts)), 2),
+        "median_generated_tokens": float(np.median(token_counts)),
+        "ms_per_generated_token": ms_per_token,
+        "max_token_limit_hits": max_token_hits,
+        "max_token_limit_pct": round((max_token_hits / len(rows)) * 100.0, 2),
+        "repetition_failure_count": repetition_hits,
+        "repetition_failure_pct": round((repetition_hits / len(rows)) * 100.0, 2),
         "total_inference_time_s": round(total_inf_s, 6),
         "total_end_to_end_time_s": round(total_e2e_s, 6),
         "aggregate_inference_rtf": round(compute_rtf(total_inf_s, total_audio_s), 6),
@@ -252,6 +272,9 @@ def run_performance_mode(
     inf_latencies: list[float] = []
     e2e_latencies: list[float] = []
     durations: list[float] = []
+    token_counts: list[int] = []
+    max_token_hits = 0
+    repetition_hits = 0
 
     perf_csv_path.parent.mkdir(parents=True, exist_ok=True)
     with perf_csv_path.open("w", encoding="utf-8", newline="") as f:

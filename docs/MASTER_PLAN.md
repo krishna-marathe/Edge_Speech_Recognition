@@ -82,7 +82,9 @@ This roadmap covers Phases 0–9 for optimizing `openai/whisper-tiny.en` via qua
 
 ---
 
-## Phase 6: Layer Sensitivity Analysis & Selective-Precision Quantization
+> **Execution Order Note**: Phase 6 (Layer Sensitivity, Selective Precision & Embedding Compression) was intentionally executed before Phase 5 (Secondary Mobile Runtime) to resolve the Static INT8 accuracy collapse and the 79.66 MB embedding size bottleneck first. Phase 5 remains a required milestone.
+
+## Phase 6: Layer Sensitivity Analysis, Selective Precision & Embedding Compression — *(Executed before Phase 5)*
 
 - **Objectives**:
   - Systematically profile quantization sensitivity per layer/block/op type (e.g., first/last encoder layers, cross-attention, self-attention projections, FFN, LayerNorm, Softmax, LM head) on `dev-clean`.
